@@ -1,0 +1,986 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>J.A.R.V.I.S. // Dossier Personal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="icon" href="ProfeTechMike (1)-Photoroom.png">
+<style>
+  :root{
+    --bg:#050b12;
+    --bg-2:#08131f;
+    --panel:#0a1622cc;
+    --line:#123246;
+    --cyan:#4fd8ff;
+    --cyan-dim:#1f7ea3;
+    --gold:#ffb347;
+    --gold-dim:#a8722c;
+    --text:#dff3ff;
+    --text-dim:#7fa7bd;
+    --danger:#ff5566;
+    --ok:#4fffa0;
+    box-sizing:border-box;
+    padding-top: env(safe-area-inset-top, 0px);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+  @media (prefers-color-scheme: light){
+    :root:not([data-theme="dark"]){ /* forzamos tema oscuro siempre, es parte del diseño */ }
+  }
+  html{ scroll-behavior:smooth; scroll-padding-top: calc(70px + env(safe-area-inset-top, 0px)); }
+  *{ margin:0; padding:0; box-sizing:inherit; }
+  body{
+    background:
+      radial-gradient(ellipse at 50% -10%, #0d2233 0%, var(--bg) 55%),
+      var(--bg);
+    color:var(--text);
+    font-family:'Rajdhani',sans-serif;
+    overflow-x:hidden;
+    min-height:100%;
+  }
+  ::selection{ background:var(--cyan); color:#001018; }
+  a{ color:var(--cyan); text-decoration:none; }
+
+  /* ===== FONDO: canvas de partículas + rejilla ===== */
+  #bg-canvas{
+    position:fixed; inset:0; z-index:0; opacity:.55; pointer-events:none;
+  }
+  .grid-overlay{
+    position:fixed; inset:0; z-index:0; pointer-events:none;
+    background-image:
+      linear-gradient(var(--line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--line) 1px, transparent 1px);
+    background-size:42px 42px;
+    opacity:.18;
+    mask-image:radial-gradient(ellipse at 50% 20%, black 0%, transparent 75%);
+  }
+  .scanline{
+    position:fixed; left:0; right:0; height:2px; z-index:2; pointer-events:none;
+    background:linear-gradient(90deg, transparent, var(--cyan), transparent);
+    opacity:.5; filter:blur(.5px);
+    animation:scan 6s linear infinite;
+  }
+  @keyframes scan{ 0%{ top:-2%; } 100%{ top:102%; } }
+
+  /* ===== BOOT SCREEN ===== */
+  #boot{
+    position:fixed; inset:0; z-index:100; background:#02060a;
+    display:flex; align-items:center; justify-content:center; flex-direction:column;
+    gap:22px; padding:24px; text-align:center;
+    transition:opacity .8s ease, visibility .8s ease;
+  }
+  #boot.hidden{ opacity:0; visibility:hidden; pointer-events:none; }
+  .boot-ring{
+    width:120px; height:120px; border-radius:50%;
+    border:2px solid var(--cyan-dim);
+    border-top-color:var(--cyan);
+    animation:spin 1.6s linear infinite;
+    position:relative;
+  }
+  .boot-ring::before{
+    content:''; position:absolute; inset:14px; border-radius:50%;
+    border:2px dashed var(--gold-dim); border-bottom-color:var(--gold);
+    animation:spin 2.4s linear infinite reverse;
+  }
+  @keyframes spin{ to{ transform:rotate(360deg); } }
+  .boot-title{
+    font-family:'Orbitron',sans-serif; letter-spacing:6px; font-size:clamp(20px,5vw,34px);
+    color:var(--cyan); text-shadow:0 0 18px var(--cyan-dim);
+  }
+  .boot-log{
+    font-size:14px; color:var(--text-dim); min-height:90px; max-width:460px;
+    display:flex; flex-direction:column; gap:4px;
+  }
+  .boot-log span{ opacity:0; animation:fadeIn .4s forwards; }
+  .boot-bar{ width:min(340px,80vw); height:6px; background:#0f2233; border:1px solid var(--line); overflow:hidden; }
+  .boot-bar > i{ display:block; height:100%; width:0%; background:linear-gradient(90deg,var(--gold),var(--cyan)); transition:width 2.4s ease; }
+  @keyframes fadeIn{ to{ opacity:1; } }
+  #boot-enter{
+    margin-top:6px; font-family:'Orbitron',sans-serif; font-size:12px; letter-spacing:3px;
+    padding:12px 26px; background:transparent; color:var(--gold); border:1px solid var(--gold-dim);
+    cursor:pointer; transition:.25s; display:none;
+  }
+  #boot-enter:hover{ background:var(--gold); color:#160c00; box-shadow:0 0 22px var(--gold); }
+  #boot-enter.show{ display:inline-block; animation:fadeIn .5s forwards; }
+
+  /* ===== HEADER FIJO ===== */
+  header.hud{
+    position:fixed; top:0; left:0; right:0; z-index:40;
+    display:flex; align-items:center; justify-content:space-between;
+    padding:14px 5vw; padding-top:calc(14px + env(safe-area-inset-top,0px));
+    background:linear-gradient(#050b12ee, #050b1299 70%, transparent);
+    backdrop-filter:blur(6px);
+  }
+  .brand{ display:flex; align-items:center; gap:10px; font-family:'Orbitron'; letter-spacing:2px; font-size:13px; color:var(--cyan); }
+  .brand .dot{ width:8px; height:8px; border-radius:50%; background:var(--ok); box-shadow:0 0 8px var(--ok); animation:pulse 1.6s infinite; }
+  @keyframes pulse{ 0%,100%{ opacity:1; } 50%{ opacity:.35; } }
+  nav.hud-nav{ display:flex; gap:18px; }
+  nav.hud-nav a{
+    font-size:12px; letter-spacing:1.5px; color:var(--text-dim); font-family:'Orbitron';
+    padding-bottom:3px; border-bottom:1px solid transparent; transition:.2s;
+  }
+  nav.hud-nav a:hover, nav.hud-nav a.active{ color:var(--cyan); border-color:var(--cyan); }
+  #sound-toggle{
+    width:34px; height:34px; border:1px solid var(--line); background:#0a1622; color:var(--cyan);
+    cursor:pointer; border-radius:50%; display:flex; align-items:center; justify-content:center;
+    font-size:14px; transition:.2s;
+  }
+  #sound-toggle:hover{ border-color:var(--cyan); box-shadow:0 0 12px var(--cyan-dim); }
+  @media (max-width:720px){ nav.hud-nav{ display:none; } }
+
+  /* ===== SECCIONES GENERALES ===== */
+  main{ position:relative; z-index:1; padding-top:90px; }
+  section{ padding:70px 6vw; max-width:1180px; margin:0 auto; }
+  .eyebrow{
+    font-family:'Orbitron'; font-size:11px; letter-spacing:4px; color:var(--gold);
+    display:flex; align-items:center; gap:10px; margin-bottom:10px;
+  }
+  .eyebrow::before{ content:''; width:26px; height:1px; background:var(--gold-dim); }
+  h2.sec-title{
+    font-family:'Orbitron'; font-weight:700; font-size:clamp(22px,3.4vw,32px);
+    color:var(--text); margin-bottom:34px; position:relative; padding-bottom:14px;
+  }
+  h2.sec-title::after{
+    content:''; position:absolute; left:0; bottom:0; width:64px; height:2px;
+    background:linear-gradient(90deg,var(--cyan),transparent);
+  }
+  .reveal{ opacity:0; transform:translateY(22px); transition:opacity .7s ease, transform .7s ease; }
+  .reveal.in{ opacity:1; transform:none; }
+
+  /* ===== HERO ===== */
+  #hero{
+    min-height:calc(100vh - 90px); display:flex; align-items:center; gap:60px;
+    flex-wrap:wrap; padding-top:30px;
+  }
+  .hero-text{ flex:1 1 380px; }
+  .hero-text .who{ font-family:'Orbitron'; font-size:clamp(30px,5.2vw,52px); font-weight:900; line-height:1.1; color:var(--text); }
+  .hero-text .who em{ font-style:normal; color:var(--cyan); text-shadow:0 0 20px var(--cyan-dim); }
+  .hero-text .role{
+    margin-top:14px; font-size:clamp(16px,2.2vw,20px); color:var(--gold);
+    font-family:'Orbitron'; min-height:1.4em; letter-spacing:1px;
+  }
+  .role .cursor{ display:inline-block; width:2px; background:var(--gold); margin-left:2px; animation:blink 1s steps(1) infinite; }
+  @keyframes blink{ 50%{ opacity:0; } }
+  .hero-desc{ margin-top:22px; max-width:52ch; color:var(--text-dim); font-size:16px; line-height:1.6; }
+  .hero-links{ margin-top:28px; display:flex; gap:14px; flex-wrap:wrap; }
+  .btn{
+    font-family:'Orbitron'; font-size:11px; letter-spacing:2px; padding:12px 22px;
+    border:1px solid var(--cyan-dim); color:var(--cyan); background:transparent; cursor:pointer;
+    transition:.25s; clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px);
+  }
+  .btn:hover{ background:var(--cyan); color:#001018; box-shadow:0 0 20px var(--cyan-dim); }
+  .btn.gold{ border-color:var(--gold-dim); color:var(--gold); }
+  .btn.gold:hover{ background:var(--gold); color:#160c00; box-shadow:0 0 20px var(--gold-dim); }
+
+  /* Avatar / arc reactor */
+  .avatar-wrap{ position:relative; width:min(300px,70vw); height:min(300px,70vw); flex:0 0 auto; margin:0 auto; }
+  .ring{ position:absolute; inset:0; border-radius:50%; border:1px solid var(--cyan-dim); }
+  .ring.r1{ animation:spin 14s linear infinite; border-style:dashed; }
+  .ring.r2{ inset:16px; animation:spin 10s linear infinite reverse; border-color:var(--gold-dim); }
+  .ring.r3{ inset:32px; border-color:var(--line); }
+  .ring i{ position:absolute; width:6px; height:6px; background:var(--cyan); border-radius:50%; top:-3px; left:calc(50% - 3px); box-shadow:0 0 8px var(--cyan); }
+  .avatar-photo{
+    position:absolute; inset:44px; border-radius:50%; overflow:hidden;
+    background:radial-gradient(circle at 35% 30%, #123a52, #04121c 70%);
+    box-shadow: inset 0 0 30px #000, 0 0 40px var(--cyan-dim);
+    display:flex; align-items:center; justify-content:center;
+  }
+  .avatar-photo svg{ width:78%; height:78%; }
+  .avatar-photo::after{
+    content:''; position:absolute; inset:0;
+    background:linear-gradient(transparent 45%, #4fd8ff33 50%, transparent 55%);
+    animation:scanY 2.6s linear infinite;
+  }
+  @keyframes scanY{ 0%{ transform:translateY(-100%); } 100%{ transform:translateY(100%); } }
+
+  /* ===== PERFIL ===== */
+  .profile-box{
+    background:var(--panel); border:1px solid var(--line); padding:30px 34px;
+    position:relative; font-size:16px; line-height:1.75; color:var(--text-dim);
+  }
+  .profile-box::before, .profile-box::after{
+    content:''; position:absolute; width:16px; height:16px; border:2px solid var(--gold);
+  }
+  .profile-box::before{ top:-1px; left:-1px; border-right:none; border-bottom:none; }
+  .profile-box::after{ bottom:-1px; right:-1px; border-left:none; border-top:none; }
+  .profile-box strong{ color:var(--cyan); font-weight:600; }
+
+  /* ===== TIMELINE (experiencia / educacion) ===== */
+  .timeline{ position:relative; padding-left:34px; }
+  .timeline::before{ content:''; position:absolute; left:5px; top:6px; bottom:6px; width:1px; background:linear-gradient(var(--cyan-dim),transparent); }
+  .t-item{ position:relative; padding-bottom:36px; }
+  .t-item:last-child{ padding-bottom:0; }
+  .t-item::before{
+    content:''; position:absolute; left:-34px; top:4px; width:11px; height:11px; border-radius:50%;
+    background:var(--bg); border:2px solid var(--cyan); box-shadow:0 0 10px var(--cyan-dim);
+  }
+  .t-date{ font-family:'Orbitron'; font-size:11px; letter-spacing:1.5px; color:var(--gold); }
+  .t-role{ font-size:19px; font-weight:700; color:var(--text); margin-top:4px; }
+  .t-company{ font-size:14px; color:var(--cyan); margin-top:2px; }
+  .t-desc{ margin-top:8px; color:var(--text-dim); font-size:15px; line-height:1.6; max-width:70ch; }
+  .t-desc li{ margin-left:18px; margin-top:4px; }
+
+  /* ===== GRID de tarjetas (certificados/proyectos) ===== */
+  .grid{ display:grid; grid-template-columns:repeat(auto-fill,minmax(260px,1fr)); gap:20px; }
+  .card{
+    background:var(--panel); border:1px solid var(--line); padding:22px;
+    position:relative; transition:.3s; overflow:hidden;
+  }
+  .card:hover{ border-color:var(--cyan-dim); transform:translateY(-4px); box-shadow:0 10px 30px -12px var(--cyan-dim); }
+  .card::before{ content:''; position:absolute; top:0; left:0; width:100%; height:2px; background:linear-gradient(90deg,var(--gold),var(--cyan)); transform:scaleX(0); transform-origin:left; transition:.35s; }
+  .card:hover::before{ transform:scaleX(1); }
+  .card h3{ font-family:'Orbitron'; font-size:15px; color:var(--text); margin-bottom:8px; line-height:1.4; }
+  .card p{ font-size:14px; color:var(--text-dim); line-height:1.55; }
+  .tag-row{ margin-top:14px; display:flex; flex-wrap:wrap; gap:6px; }
+  .tag{ font-size:11px; font-family:'Orbitron'; padding:4px 9px; border:1px solid var(--cyan-dim); color:var(--cyan); letter-spacing:.5px; }
+  .card .meta{ font-size:12px; color:var(--gold); font-family:'Orbitron'; letter-spacing:1px; margin-bottom:10px; }
+  .card a.proj-link{ display:inline-block; margin-top:14px; font-size:12px; font-family:'Orbitron'; letter-spacing:1px; color:var(--gold); }
+  .card a.proj-link:hover{ text-decoration:underline; }
+
+  /* ===== HABILIDADES ===== */
+  .skills-wrap{ display:grid; grid-template-columns:repeat(auto-fill,minmax(220px,1fr)); gap:30px 24px; }
+  .skill{ display:flex; align-items:center; gap:16px; }
+  .skill svg{ width:74px; height:74px; flex:0 0 auto; transform:rotate(-90deg); }
+  .skill .track{ fill:none; stroke:var(--line); stroke-width:6; }
+  .skill .bar{ fill:none; stroke:var(--cyan); stroke-width:6; stroke-linecap:round; stroke-dasharray:220; stroke-dashoffset:220; transition:stroke-dashoffset 1.4s cubic-bezier(.2,.8,.2,1); }
+  .skill-info .name{ font-weight:600; font-size:15px; color:var(--text); }
+  .skill-info .pct{ font-family:'Orbitron'; font-size:13px; color:var(--gold); margin-top:2px; }
+
+  /* categorías de skills en texto (herramientas) */
+  .skill-tags{ margin-top:44px; display:flex; flex-wrap:wrap; gap:10px; }
+  .skill-tags span{
+    font-family:'Orbitron'; font-size:11.5px; letter-spacing:1px; padding:8px 14px;
+    border:1px solid var(--line); color:var(--text-dim); transition:.2s;
+  }
+  .skill-tags span:hover{ color:var(--cyan); border-color:var(--cyan-dim); }
+
+  /* ===== IDIOMAS ===== */
+  .lang-list{ display:flex; flex-direction:column; gap:22px; max-width:520px; }
+  .lang-row .top{ display:flex; justify-content:space-between; font-size:14px; margin-bottom:6px; }
+  .lang-row .top b{ color:var(--text); font-weight:600; }
+  .lang-row .top span{ color:var(--gold); font-family:'Orbitron'; font-size:12px; }
+  .lang-track{ height:8px; background:#0f2233; border:1px solid var(--line); overflow:hidden; }
+  .lang-fill{ height:100%; width:0%; background:linear-gradient(90deg,var(--gold-dim),var(--cyan)); transition:width 1.4s ease; }
+
+  /* ===== CONTACTO / FOOTER ===== */
+  footer{
+    padding:60px 6vw 50px; text-align:center; border-top:1px solid var(--line); margin-top:40px;
+    position:relative; z-index:1;
+  }
+  .status-line{ font-family:'Orbitron'; font-size:12px; color:var(--ok); letter-spacing:2px; margin-bottom:18px; }
+  .contact-links{ display:flex; justify-content:center; gap:22px; flex-wrap:wrap; margin-bottom:20px; }
+  .contact-links a{ font-size:14px; color:var(--text-dim); display:flex; align-items:center; gap:6px; }
+  .contact-links a:hover{ color:var(--cyan); }
+  footer .copy{ font-size:12px; color:#3f5b6e; margin-top:10px; }
+
+  @media (prefers-reduced-motion: reduce){
+    *{ animation-duration:.001s !important; transition-duration:.001s !important; }
+  }
+</style>
+</head>
+<body>
+
+<canvas id="bg-canvas"></canvas>
+<div class="grid-overlay"></div>
+<div class="scanline"></div>
+
+<!-- ============ PANTALLA DE ARRANQUE ============ -->
+<div id="boot">
+  <div class="boot-ring"></div>
+  <div class="boot-title">J.A.R.V.I.S.</div>
+  <div class="boot-log" id="boot-log"></div>
+  <div class="boot-bar"><i id="boot-progress"></i></div>
+  <button id="boot-enter">ACCEDER AL DOSSIER</button>
+</div>
+
+<!-- ============ HEADER ============ -->
+<header class="hud">
+  <div class="brand"><span class="dot"></span> J.A.R.V.I.S. // <span id="clock">00:00:00</span></div>
+  <nav class="hud-nav">
+    <a href="#perfil">Perfil</a>
+    <a href="#experiencia">Experiencia</a>
+    <a href="#educacion">Educación</a>
+    <a href="#certificados">Certificados</a>
+    <a href="#proyectos">Proyectos</a>
+    <a href="#habilidades">Habilidades</a>
+    <a href="#idiomas">Idiomas</a>
+    <a href="#contacto">Contacto</a>
+  </nav>
+  <button id="sound-toggle" title="Activar/silenciar sonido">🔇</button>
+</header>
+
+<main>
+
+  <!-- ============ HERO ============ -->
+  <section id="hero">
+    <div class="hero-text reveal">
+      <div class="eyebrow">SISTEMA EN LÍNEA</div>
+      <div class="who">Pablo Adrián <em>Herrera Amieva</em></div>
+      <div class="role"><span id="typewriter"></span><span class="cursor">&nbsp;</span></div>
+      <p class="hero-desc">
+        <!-- EDITA: breve declaración personal de una línea -->
+        Freelance Ingeniero de Software y Soporte Integral | Experto en Desarrollo Multi-lenguaje, IA y Ciberseguridad | Docente.
+      </p>
+      <div class="hero-links">
+        <button class="btn" onclick="jarvisSound('click'); document.getElementById('contacto').scrollIntoView();">CONTACTAR</button>
+        <a class="btn gold" href="#proyectos" onclick="jarvisSound('click')">VER PROYECTOS</a>
+      </div>
+    </div>
+
+    <div class="avatar-wrap reveal">
+      <div class="ring r1"><i style="animation:orbit 14s linear infinite;"></i></div>
+      <div class="ring r2"></div>
+      <div class="ring r3"></div>
+      <div class="avatar-photo">
+        <!-- EDITA: reemplaza este SVG por tu <img src="tu-foto.jpg"> si tienes una imagen real -->
+        <img src="perfil linkedin.png" width="1350" height="250">
+          <circle cx="50" cy="38" r="18" fill="none" stroke="#4fd8ff" stroke-width="2"/>
+          <path d="M20 90 Q50 55 80 90" fill="none" stroke="#4fd8ff" stroke-width="2"/>
+          <circle cx="50" cy="38" r="2" fill="#ffb347"/>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PERFIL PROFESIONAL ============ -->
+  <section id="perfil">
+    <div class="eyebrow reveal">01 · ARCHIVO</div>
+    <h2 class="sec-title reveal">Perfil profesional</h2>
+    <div class="profile-box reveal">
+      <!-- EDITA: tu resumen profesional, 3-5 líneas -->
+     Ingeniero en Sistemas Computacionales y desarrollador freelance con experiencia integral en desarrollo de software a medida, soporte técnico, diagnóstico de infraestructura y docencia en tecnología. Fundador de profetechmike, con sólida trayectoria traduciendo requerimientos técnicos complejos en soluciones funcionales y accesibles. Destaco por un enfoque práctico, capacidad de resolución de problemas e interés constante en proyectos colaborativos de alto valor técnico.
+
+Áreas clave: Desarrollo Web/Software | Soporte Técnico & Redes | Docencia Tecnológica | Gestión de Proyectos Digitales.
+    </div>
+  </section>
+
+  <!-- ============ EXPERIENCIA ============ -->
+  <section id="experiencia">
+    <div class="eyebrow reveal">02 · REGISTRO</div>
+    <h2 class="sec-title reveal">Experiencia profesional - Freelance</h2>
+    <div class="timeline">
+      <div class="t-item reveal">
+        <div class="t-date">2024 — Presente</div>
+        <div class="t-role">Soporte Técnico</div>
+        <div class="t-company">ProfeTechMike</div>
+        <div class="t-desc">
+          <ul>
+            <li>Diagnóstico y reparación de computadoras, incluyendo solución de fallos de hardware y software.</li>
+            <li>Instalación y configuración de programas según las necesidades del cliente.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="t-item reveal">
+        <div class="t-date">2024 — Presente</div>
+        <div class="t-role">Desarrollador de Software</div>
+        <div class="t-company">ProfeTechMike</div>
+        <div class="t-desc">
+          <ul>
+            <li>Diseño de páginas web funcionales y estéticas, enfocadas en la experiencia del usuario. </li>
+            <li>Creación de identidad visual a través del diseño de imágenes y logotipos personalizados. </li>
+            <li>Producción y edición de videos para contenido digital, optimizados para plataformas en línea.</li>
+            <li>Creación de aplicaciones funcionales enfocadas en resolver problemas específicos. </li>
+            <li>Gestión y optimización de bases de datos para proyectos personalizados. </li>
+            <li>Desarrollo de proyectos de robótica, integrando hardware y software para soluciones innovadoras. </li>
+          </ul>
+        </div>
+      </div>
+      <div class="t-item reveal">
+        <div class="t-date">2024 — Presente</div>
+        <div class="t-role">Profesor Junior</div>
+        <div class="t-company">ProfeTechMike</div>
+        <div class="t-desc">
+          <ul>
+            <li>Imparto clases en vivo a través de plataformas digitales (Twitch, TikTok), democratizando el acceso al 
+conocimiento tecnológico. </li>
+            <li>Creo y publico contenido educativo sobre temas relevantes en tecnología, llegando a audiencias 
+diversas. 
+</li>
+          </ul>
+        </div>
+      </div>
+       <div class="t-item reveal">
+        <div class="t-date">Abril 2021 — Octubre 2021</div>
+        <div class="t-role">Practicante de Servicio Social - Desarrollo de Software</div>
+        <div class="t-company">Universidad Autónoma del Estado de México (UAEM) - Valle de México </div>
+        <div class="t-company">Departamento: Secretaría de Extensión y Vinculación</div>
+        <div class="t-desc">
+          <ul>
+            <li>Implementé una plataforma web integral para la gestión y el registro de datos de estudiantes y 
+empresas, optimizando los procesos de vinculación institucional. </li>
+            <li>Automaticé la recolección de información del servicio social al diseñar y configurar formularios digitales 
+en Microsoft Forms, incrementando la eficiencia en el manejo de datos.  </li>
+            <li>Desarrollé una aplicación de computadora con material de apoyo tutorial e integré tecnología QR para 
+facilitar su distribución y descarga masiva entre la comunidad estudiantil. </li>
+            <li>Colaboré directamente con el departamento de Extensión y Vinculación para entender necesidades 
+específicas y traducirlas en soluciones tecnológicas efectivas.</li>
+            
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ EDUCACIÓN ============ -->
+  <section id="educacion">
+    <div class="eyebrow reveal">03 · FORMACIÓN</div>
+    <h2 class="sec-title reveal">Educación</h2>
+    <div class="timeline">
+      <div class="t-item reveal">
+        <div class="t-date">2018 — 2021</div>
+        <div class="t-role">Ingeniería en Sistemas Computacionales</div>
+        <div class="t-company">Universidad Tres Culturas Atizapán</div>
+        <div class="t-desc"> </div>
+      </div>
+      <div class="t-item reveal">
+        <div class="t-date">2014 — 2017</div>
+        <div class="t-role">Técnico en Programación</div>
+        <div class="t-company">Plantel Nicolás Romero l Cecytem 1 </div>
+        <div class="t-desc"></div>
+      </div>
+        <div class="t-item reveal">
+        <div class="t-date">Julio 2024 - Diciembre 2024</div>
+        <div class="t-role">Diplomado en Docencia Universitaria </div>
+        <div class="t-company">Campus Virtual de la FES Zaragoza – UNAM </div>
+        <div class="t-desc"></div>
+      </div>
+        <div class="t-item reveal">
+        <div class="t-date">2026 — Presente</div>
+        <div class="t-role">Maestría en Tecnología Digital para la Educación</div>
+        <div class="t-company">Universidad Digital del Estado de México </div>
+        <div class="t-desc"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CERTIFICADOS ============ -->
+  <section id="certificados">
+    <div class="eyebrow reveal">04 · CREDENCIALES</div>
+    <h2 class="sec-title reveal">Certificados</h2>
+    <div class="grid">
+      <div class="card reveal">
+        <div class="meta">2021</div>
+        <h3>Capacitación para el empleo de Carlos Slim </h3>
+        <div class="t-desc">
+       <ul>
+        <li><strong>Diplomado en Técnico Sistemas Informáticos.</strong></li>
+        <li>Técnico en información (ofimática)</li>
+        <li>Finder</li>
+        <li>Técnico en instalación y reparación de equipo de computo </li>
+        <li>Reparador de celulares y tabletas  </li>
+        <li>Técnico en redes de datos</li>
+        <li>Técnico en seguridad informática (análisis de riesgos) </li>
+        <li>Instalador de fibra óptica</li>
+        <li><strong>Diplomado en Desarrollo de Sitios Web y Aplicaciones Móviles. </strong></li>
+        <li>Curador de datos </li>
+        <li>Administrador de base de datos</li>
+        <li>Administrador de servidores  </li>
+        <li>Programador (orientado a objetos)  </li>
+        <li>Desarrollador Front-end y Back-end</li>
+        <li>Desarrollador de aplicaciones móviles  </li>
+        <li>Desarrollador de videojuegos</li>
+        <li><strong>Diplomado Técnico en integridad web </strong></li>
+        <li>Asistente de web  </li>
+        <li>Desarrollador de contenido digital </li>
+        <li>Gestor de imagen web</li>
+        <li>Tester</li> 
+        <li><strong>Diplomado Técnico en Big Data </strong></li>
+        <li>Análisis de datos </li>
+        <li>Visualizador de big data</li>
+        <li>Seguros cibernéticos </li>
+        <li>Introducción a la estadística y probabilidad </li>
+        <li>Uso de asistentes virtuales </li>
+        <li>Desarrollo de JavaScript (React)</li>
+        <li>Identidad digital y firma electrónica</li>
+        <li><strong>Diploma Gestión de ambientes virtuales de aprendizaje. </strong></li>
+        <li>Administrador de proyectos para ambientes virtuales de 
+aprendizaje </li>
+        <li>Arquitecto de ambientes virtuales de aprendizaje </li>
+        <li>Cómputo básico  </li>
+        <li>Evaluador de ambientes virtuales de aprendizaje</li>
+        <li>Programación de aplicaciones de escritorio</li>
+        <li>Introducción Programación  </li>
+        <li>Lógica de Programación</li>
+        <li>Planeación de Negocio</li>
+        <li>Evaluación de ideas de negocios</li>
+        <li>Estrategia formal de autoempleo  </li>
+        <li>Formulación y evaluación de proyectos</li>
+      </ul>
+       </div>
+      </div>
+      <div class="card reveal">
+        <div class="meta">2021</div>
+        <h3>Google Actívate</h3>
+         <div class="t-desc">
+          <ul>
+            <li>Protege tu Negocio: Ciberseguridad en el Teletrabajo </li>
+            <li>Curso de Desarrollo de Apps Móviles</li>
+            <li>Fundamentos de Marketing Digital</li>
+            <li>Digital paso a paso tu negocio herramientas de Google </li>
+            <li>Introducción al Desarrollo Web 1 y 2</li>
+            <li>Productividad Personal </li>
+            <li>Competencias digitales para profesionales</li>
+            <li>Cloud Computing </li>
+            <li>Transformación digital para el empleo</li>
+            <li>Comercio electrónico</li>
+          </ul>
+         </div>
+      </div>
+      <div class="card reveal">
+        <div class="meta">2022</div>
+        <h3>Biblioteca Telmex Digital </h3>
+       <div class="t-desc">
+        <ul>
+          <li>Aprendiendo Java </li>
+          <li>Aprende ingles con la tecnología</li>
+          <li>Introducción de base de datos MySQL </li>
+          <li>Introducción de Python  </li>
+          <li>Robótica básica  </li>
+          <li>Robótica intermedio</li>
+          <li>PHP desarrollando web</li>
+          <li>Electrónica con Arduino</li>
+          <li>Diseño, programación y control de un robot</li>
+          <li>Ecobot </li>
+          <li>Ingles A2 </li>
+          <li>Diseño digital de circuitos </li>
+          <li>Ingeniería Social </li>
+          <li>Fundamentos de programación en Java </li>
+          <li>Desarrollo de páginas web con PHP y MySQL </li>
+          <li>Programación avanzada con C++</li>
+        </ul>
+       </div> 
+      </div>
+      <div class="card reveal">
+        <div class="meta">2023</div>
+        <h3>EDteam</h3>
+      <div class="t-desc">
+        <ul>
+          <li>Programación desde cero</li>
+          <li>Introducción a API REST  </li>
+          <li>La ruta del desarrollador web </li>
+        </ul>
+      </div>  
+      </div>
+       <div class="card reveal">
+        <div class="meta">2025</div>
+        <h3>Canva</h3>
+      <div class="t-desc">
+        <ul>
+          <li>Fundamentos para docentes</li>
+        </ul>
+      </div>  
+      </div>
+       <div class="card reveal">
+        <div class="meta">2022</div>
+        <h3>Centro de idiomas UVEG </h3>
+      <div class="t-desc">
+        <ul>
+          <li>Constancia de nivel básico Ingles A1</li>
+          <li>Constancia de nivel pre-intermédiate Ingles A2  </li>
+          <li>Constancia de nivel intermédiate Ingles B1</li>
+          <li>Constancia de nivel Upper Intermédiate Ingles B2</li>
+        </ul>
+      </div>  
+      </div>
+       <div class="card reveal">
+        <div class="meta">2025</div>
+        <h3>Académica</h3>
+      <div class="t-desc">
+        <ul>
+          <li>Inglés A1 y A2</li>
+          <li>Inglés A1.2 y A2.2</li>
+        </ul>
+      </div>  
+      </div>
+       <div class="card reveal">
+        <div class="meta">2025</div>
+        <h3>PruebaT</h3>
+      <div class="t-desc">
+        <ul>
+          <li>Habilidades Digitales para la docencia</li>
+        </ul>
+      </div>  
+      </div>
+        <div class="card reveal">
+        <div class="meta">2025</div>
+        <h3>HoyAprendo</h3>
+      <div class="t-desc">
+        <ul>
+          <li>Domina ChatGPT</li>
+        </ul>
+      </div>  
+      </div>
+        <div class="card reveal">
+        <div class="meta">2022</div>
+        <h3>Duolingo </h3>
+      <div class="t-desc">
+        <ul>
+          <li>Prácticando el inglés</li>
+        </ul>
+      </div>  
+      </div>
+        <div class="card reveal">
+        <div class="meta">2025</div>
+        <h3>Cisco Networking Academy </h3>
+      <div class="t-desc">
+        <ul>
+          <li>Fundamentos de Python 1 y Python 2</li>
+        </ul>
+      </div>  
+      </div>
+      <div class="card reveal">
+        <div class="meta">2026</div>
+        <h3>Tecnológico Nacional de México </h3>
+      <div class="t-desc">
+        <ul>
+          <li>Inglés para todos Intermedio 3</li>
+          <li>Propedéutico Inteligencia Artificial</li>
+        </ul>
+      </div>  
+      </div>
+      <div class="card reveal">
+        <div class="meta">2026</div>
+        <h3>Santader | Open Academy </h3>
+      <div class="t-desc">
+        <ul>
+          <li>Comunicación Efectiva</li>
+          <li>Liderazgo</li>
+          <li>Introducción a la programación con Python</li>
+        </ul>
+      </div>  
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PROYECTOS DESTACADOS ============ -->
+  <section id="proyectos">
+    <div class="eyebrow reveal">05 · MISIONES DESTACADAS</div>
+    <h2 class="sec-title reveal">Proyectos destacados</h2>
+    <div class="grid">
+      <div class="card reveal">
+        <h3>Aplicación Evaluacón Docente</h3>
+        <p>Una herramienta de software hecha por y para docentes. 💻Olvídate de los procesos confusos. Nuestra app calcula al instante la evaluación continua, el total de aciertos, los puntos extra y detecta automáticamente quién exentó el examen.</p>
+        <div class="tag-row">
+          <span class="tag">Java</span><span class="tag">GeminiAPI</span><span class="tag">UI</span>
+        </div>
+        <a class="proj-link" href="#" onclick="jarvisSound('click')">VER PROYECTO →</a>
+      </div>
+      <div class="card reveal">
+        <h3>Alarma de Batería</h3>
+        <p>Son para las laptops compatible con Windows 8/10/11. Es una forma que pueda detectar el porcentaje de la bateria de la laptop.</p>
+        <div class="tag-row">
+          <span class="tag">Python</span>
+        </div>
+        <a class="proj-link" href="#" onclick="jarvisSound('click')">VER PROYECTO →</a>
+      </div>
+      <div class="card reveal">
+        <h3>Gánale a Sheldon Cooper | Rock, Paper, Scissors, Lizard, Spock (RPSLS)</h3>
+        <p>Gánale a Sheldon Cooper es una aplicación web interactiva inspirada en la popular variante del clásico juego de "Piedra, Papel o Tijera", inmortalizada por el personaje de Sheldon Cooper en la serie The Big Bang Theory.</p>
+        <div class="tag-row">
+          <span class="tag">HTML5</span><span class="tag">CSS3</span><span class="tag">JavaScript</span>
+        </div>
+        <a class="proj-link" href="#" onclick="jarvisSound('click')">VER PROYECTO →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ HABILIDADES ============ -->
+  <section id="habilidades">
+    <div class="eyebrow reveal">06 · CAPACIDADES</div>
+    <h2 class="sec-title reveal">Habilidades</h2>
+    <div class="skills-wrap" id="skills-wrap">
+      <!-- data-pct define el porcentaje de cada habilidad -->
+      <div class="skill reveal" data-pct="90">
+        <svg viewBox="0 0 80 80"><circle class="track" cx="40" cy="40" r="35"/><circle class="bar" cx="40" cy="40" r="35"/></svg>
+        <div class="skill-info"><div class="name">HTML5 Y CSS3</div><div class="pct">90%</div></div>
+      </div>
+      <div class="skill reveal" data-pct="86">
+        <svg viewBox="0 0 80 80"><circle class="track" cx="40" cy="40" r="35"/><circle class="bar" cx="40" cy="40" r="35"/></svg>
+        <div class="skill-info"><div class="name">JavaScript</div><div class="pct">86%</div></div>
+      </div>
+      <div class="skill reveal" data-pct="80">
+        <svg viewBox="0 0 80 80"><circle class="track" cx="40" cy="40" r="35"/><circle class="bar" cx="40" cy="40" r="35"/></svg>
+        <div class="skill-info"><div class="name">React.js / Next.js</div><div class="pct">80%</div></div>
+      </div>
+      <div class="skill reveal" data-pct="80">
+        <svg viewBox="0 0 80 80"><circle class="track" cx="40" cy="40" r="35"/><circle class="bar" cx="40" cy="40" r="35"/></svg>
+        <div class="skill-info"><div class="name">Node.js</div><div class="pct">80%</div></div>
+      </div>
+      <div class="skill reveal" data-pct="88">
+        <svg viewBox="0 0 80 80"><circle class="track" cx="40" cy="40" r="35"/><circle class="bar" cx="40" cy="40" r="35"/></svg>
+        <div class="skill-info"><div class="name">MYSQL</div><div class="pct">88%</div></div>
+      </div>
+      <div class="skill reveal" data-pct="85">
+        <svg viewBox="0 0 80 80"><circle class="track" cx="40" cy="40" r="35"/><circle class="bar" cx="40" cy="40" r="35"/></svg>
+        <div class="skill-info"><div class="name">Python</div><div class="pct">85%</div></div>
+      </div>
+      <div class="skill reveal" data-pct="95">
+        <svg viewBox="0 0 80 80"><circle class="track" cx="40" cy="40" r="35"/><circle class="bar" cx="40" cy="40" r="35"/></svg>
+        <div class="skill-info"><div class="name">IA (Chatgpt, Gemini y Claude Code)</div><div class="pct">95%</div></div>
+      </div>
+      <div class="skill reveal" data-pct="100">
+        <svg viewBox="0 0 80 80"><circle class="track" cx="40" cy="40" r="35"/><circle class="bar" cx="40" cy="40" r="35"/></svg>
+        <div class="skill-info"><div class="name">Microsoft Office</div><div class="pct">100%</div></div>
+      </div>
+      <div class="skill reveal" data-pct="86">
+        <svg viewBox="0 0 80 80"><circle class="track" cx="40" cy="40" r="35"/><circle class="bar" cx="40" cy="40" r="35"/></svg>
+        <div class="skill-info"><div class="name">Java</div><div class="pct">86%</div></div>
+      </div>
+      <div class="skill reveal" data-pct="90">
+        <svg viewBox="0 0 80 80"><circle class="track" cx="40" cy="40" r="35"/><circle class="bar" cx="40" cy="40" r="35"/></svg>
+        <div class="skill-info"><div class="name">Git / Github</div><div class="pct">90%</div></div>
+      </div>
+      <div class="skill reveal" data-pct="88">
+        <svg viewBox="0 0 80 80"><circle class="track" cx="40" cy="40" r="35"/><circle class="bar" cx="40" cy="40" r="35"/></svg>
+        <div class="skill-info"><div class="name">C++</div><div class="pct">88%</div></div>
+      </div>
+      <div class="skill reveal" data-pct="80">
+        <svg viewBox="0 0 80 80"><circle class="track" cx="40" cy="40" r="35"/><circle class="bar" cx="40" cy="40" r="35"/></svg>
+        <div class="skill-info"><div class="name">PHP</div><div class="pct">80%</div></div>
+      </div>
+      <div class="skill reveal" data-pct="80">
+        <svg viewBox="0 0 80 80"><circle class="track" cx="40" cy="40" r="35"/><circle class="bar" cx="40" cy="40" r="35"/></svg>
+        <div class="skill-info"><div class="name">Arduino</div><div class="pct">80%</div></div>
+      </div>
+      <div class="skill reveal" data-pct="87">
+        <svg viewBox="0 0 80 80"><circle class="track" cx="40" cy="40" r="35"/><circle class="bar" cx="40" cy="40" r="35"/></svg>
+        <div class="skill-info"><div class="name">Diagramas de Flujo & Clases</div><div class="pct">87%</div></div>
+      </div>
+      <div class="skill reveal" data-pct="87">
+        <svg viewBox="0 0 80 80"><circle class="track" cx="40" cy="40" r="35"/><circle class="bar" cx="40" cy="40" r="35"/></svg>
+        <div class="skill-info"><div class="name">Pseudocódigo</div><div class="pct">90%</div></div>
+      </div>
+    </div>
+    <div class="skill-tags reveal">
+      <span>Soporte Técnico</span><span>TypeScript</span><span>Entidad - Relacion</span><span>Ciberseguridad</span>
+      <span>Canva</span><span>Jquey</span><span>Boostrap</span><span>Visual Studio Code</span><span>XAMPP</span>
+      <span>Aténcion al Cliente</span><span> Resolución de problemas</span><span> Adaptabilidad </span><span>Trabajo en equipo</span>
+      <span>Comunicación efectiva </span>
+    </div>
+  </section>
+
+  <!-- ============ IDIOMAS ============ -->
+  <section id="idiomas">
+    <div class="eyebrow reveal">07 · PROTOCOLOS DE COMUNICACIÓN</div>
+    <h2 class="sec-title reveal">Idiomas</h2>
+    <div class="lang-list" id="lang-list">
+      <div class="lang-row reveal" data-pct="100">
+        <div class="top"><b>Español</b><span>Nativo</span></div>
+        <div class="lang-track"><div class="lang-fill"></div></div>
+      </div>
+      <div class="lang-row reveal" data-pct="75">
+        <div class="top"><b>Inglés</b><span>B2 — Intermedio</span></div>
+        <div class="lang-track"><div class="lang-fill"></div></div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ============ CONTACTO / FOOTER ============ -->
+<footer id="contacto">
+  <div class="status-line">● TODOS LOS SISTEMAS OPERATIVOS</div>
+  <h2 class="sec-title reveal" style="display:inline-block; padding-bottom:8px;">Contacto</h2>
+  <div class="contact-links reveal">
+    <a href="mailto:pablito_mix85@hotmail.com">✉ pablito_mix85@hotmail.com</a>
+    <a href="https://wa.link/mi3co2">WhatsApp: +52 55 6789 6212</a>
+    <a href="https://www.linkedin.com/in/pablo-adri%C3%A1n-herrera-amieva-a86117184/" target="_blank" rel="noopener">💼 LinkedIn</a>
+    <a href="https://github.com/Pablo-ProfeTechMike" target="_blank" rel="noopener">🖥 GitHub</a>
+    <a href="index.html" target="_blank" rel="noopener">Portafolio</a>
+  </div>
+  <div class="copy">© 2026 Pablo Adrián Herrera Amieva. Sistema diseñado con protocolo J.A.R.V.I.S.</div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ================= AUDIO — síntesis con Web Audio API ================= */
+  let audioCtx = null;
+  let soundOn = false;
+  function ensureCtx(){
+    if(!audioCtx){
+      try{ audioCtx = new (window.AudioContext || window.webkitAudioContext)(); }catch(e){ audioCtx = null; }
+    }
+    return audioCtx;
+  }
+  function beep(freqStart, freqEnd, duration, type, vol){
+    if(!soundOn) return;
+    const ctx = ensureCtx();
+    if(!ctx) return;
+    try{
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = type || 'sine';
+      osc.frequency.setValueAtTime(freqStart, ctx.currentTime);
+      osc.frequency.exponentialRampToValueAtTime(Math.max(freqEnd,1), ctx.currentTime + duration);
+      gain.gain.setValueAtTime(vol || 0.06, ctx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + duration);
+      osc.connect(gain).connect(ctx.destination);
+      osc.start();
+      osc.stop(ctx.currentTime + duration);
+    }catch(e){}
+  }
+  window.jarvisSound = function(kind){
+    if(kind === 'click') beep(1200,700,0.09,'square',0.045);
+    if(kind === 'boot')  beep(140,880,1.1,'sine',0.05);
+    if(kind === 'hover') beep(900,900,0.03,'sine',0.02);
+  };
+
+  const soundBtn = document.getElementById('sound-toggle');
+  soundBtn.addEventListener('click', function(){
+    soundOn = !soundOn;
+    soundBtn.textContent = soundOn ? '🔊' : '🔇';
+    if(soundOn){ ensureCtx(); beep(600,900,0.15,'sine',0.05); }
+  });
+
+  /* ================= BOOT SEQUENCE ================= */
+  const bootLines = [
+    "Inicializando núcleo J.A.R.V.I.S...",
+    "Cargando perfil biométrico...",
+    "Verificando historial profesional...",
+    "Compilando proyectos destacados...",
+    "Sincronizando módulos de habilidades...",
+    "Todos los sistemas operativos."
+  ];
+  const bootLog = document.getElementById('boot-log');
+  const bootProgress = document.getElementById('boot-progress');
+  const bootEnter = document.getElementById('boot-enter');
+  const bootScreen = document.getElementById('boot');
+
+  bootLines.forEach(function(line, i){
+    const span = document.createElement('span');
+    span.textContent = "> " + line;
+    span.style.animationDelay = (i * 0.35) + "s";
+    bootLog.appendChild(span);
+  });
+  requestAnimationFrame(function(){ bootProgress.style.width = "100%"; });
+
+  setTimeout(function(){ bootEnter.classList.add('show'); }, bootLines.length * 350 + 300);
+
+  function enterSite(){
+    soundOn = true;
+    soundBtn.textContent = '🔊';
+    ensureCtx();
+    jarvisSound('boot');
+    bootScreen.classList.add('hidden');
+    document.body.style.overflow = 'auto';
+    revealAll();
+  }
+  bootEnter.addEventListener('click', enterSite);
+  // Si el usuario no interactúa en 9s, el dossier se muestra igualmente (sin audio, por políticas del navegador)
+  setTimeout(function(){ if(!bootScreen.classList.contains('hidden')){ bootScreen.classList.add('hidden'); revealAll(); } }, 9000);
+
+  /* ================= RELOJ HUD ================= */
+  function tickClock(){
+    const el = document.getElementById('clock');
+    const d = new Date();
+    const pad = n => String(n).padStart(2,'0');
+    el.textContent = pad(d.getHours())+':'+pad(d.getMinutes())+':'+pad(d.getSeconds());
+  }
+  setInterval(tickClock, 1000);
+  tickClock();
+
+  /* ================= NAV: sonido + estado activo ================= */
+  const navLinks = document.querySelectorAll('nav.hud-nav a');
+  navLinks.forEach(function(a){
+    a.addEventListener('click', function(){ jarvisSound('click'); });
+  });
+  const sectionsForNav = Array.from(document.querySelectorAll('main section, footer'));
+  const navObserver = new IntersectionObserver(function(entries){
+    entries.forEach(function(entry){
+      if(entry.isIntersecting){
+        const id = entry.target.id;
+        navLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#'+id));
+      }
+    });
+  }, { rootMargin: '-45% 0px -50% 0px' });
+  sectionsForNav.forEach(s => navObserver.observe(s));
+
+  /* ================= TYPEWRITER ================= */
+  const roles = ["Freelance Ingeniero de Software y Soporte Integral", "Experto en Desarrollo Multi-lenguaje, IA y Ciberseguridad", "Docente"];
+  const twEl = document.getElementById('typewriter');
+  let ri = 0, ci = 0, deleting = false;
+  function typeLoop(){
+    const word = roles[ri];
+    twEl.textContent = deleting ? word.substring(0, ci--) : word.substring(0, ci++);
+    let delay = deleting ? 40 : 75;
+    if(!deleting && ci === word.length + 1){ delay = 1400; deleting = true; }
+    else if(deleting && ci === 0){ deleting = false; ri = (ri+1) % roles.length; delay = 400; }
+    setTimeout(typeLoop, delay);
+  }
+  typeLoop();
+
+  /* ================= REVEAL ON SCROLL ================= */
+  const revealEls = document.querySelectorAll('.reveal');
+  const revealObserver = new IntersectionObserver(function(entries){
+    entries.forEach(function(entry){
+      if(entry.isIntersecting){
+        entry.target.classList.add('in');
+        // animar barras de habilidades e idiomas al aparecer
+        if(entry.target.classList.contains('skill')){
+          const pct = parseInt(entry.target.dataset.pct, 10);
+          const bar = entry.target.querySelector('.bar');
+          const offset = 220 - (220 * pct / 100);
+          bar.style.strokeDashoffset = offset;
+        }
+        if(entry.target.classList.contains('lang-row')){
+          const pct = entry.target.dataset.pct;
+          entry.target.querySelector('.lang-fill').style.width = pct + '%';
+        }
+        revealObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.15 });
+  function revealAll(){ revealEls.forEach(el => revealObserver.observe(el)); }
+
+  /* ================= CANVAS DE PARTÍCULAS ================= */
+  const canvas = document.getElementById('bg-canvas');
+  const ctx2d = canvas.getContext('2d');
+  let W, H, particles = [];
+  function resize(){
+    W = canvas.width = window.innerWidth;
+    H = canvas.height = window.innerHeight;
+  }
+  window.addEventListener('resize', resize);
+  resize();
+  const N = Math.min(70, Math.floor((W*H)/22000));
+  for(let i=0;i<N;i++){
+    particles.push({ x:Math.random()*W, y:Math.random()*H, vx:(Math.random()-0.5)*0.25, vy:(Math.random()-0.5)*0.25 });
+  }
+  function drawParticles(){
+    ctx2d.clearRect(0,0,W,H);
+    ctx2d.fillStyle = '#4fd8ff';
+    for(let i=0;i<particles.length;i++){
+      const p = particles[i];
+      p.x += p.vx; p.y += p.vy;
+      if(p.x<0||p.x>W) p.vx*=-1;
+      if(p.y<0||p.y>H) p.vy*=-1;
+      ctx2d.globalAlpha = 0.6;
+      ctx2d.beginPath(); ctx2d.arc(p.x,p.y,1.4,0,Math.PI*2); ctx2d.fill();
+      for(let j=i+1;j<particles.length;j++){
+        const q = particles[j];
+        const dx = p.x-q.x, dy = p.y-q.y;
+        const dist = Math.sqrt(dx*dx+dy*dy);
+        if(dist < 130){
+          ctx2d.globalAlpha = (1 - dist/130) * 0.15;
+          ctx2d.strokeStyle = '#4fd8ff';
+          ctx2d.beginPath(); ctx2d.moveTo(p.x,p.y); ctx2d.lineTo(q.x,q.y); ctx2d.stroke();
+        }
+      }
+    }
+    requestAnimationFrame(drawParticles);
+  }
+  drawParticles();
+
+  /* Sonido sutil al pasar el mouse por tarjetas y botones */
+  document.querySelectorAll('.card, .btn').forEach(function(el){
+    el.addEventListener('mouseenter', function(){ jarvisSound('hover'); });
+  });
+
+})();
+</script>
+</body>
+</html>

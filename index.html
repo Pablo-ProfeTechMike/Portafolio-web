@@ -1,0 +1,1506 @@
+<!DOCTYPE html>
+<html lang="es" class="dark scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ProfeTechMike | Portafolio Developer & AI Engineer</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Tailwind Custom Configuration -->
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        gemini: {
+                            50: '#f0f4ff',
+                            100: '#e0e9fe',
+                            500: '#3b82f6',
+                            600: '#2563eb',
+                            800: '#1e3a8a',
+                            900: '#0f172a',
+                            dark: '#090d16',
+                            card: 'rgba(15, 23, 42, 0.75)',
+                            accent: '#a855f7',
+                            cyan: '#06b6d4',
+                            emerald: '#10b981'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'Fira Code', 'monospace']
+                    },
+                    animation: {
+                        'pulse-glow': 'pulseGlow 3s infinite ease-in-out',
+                        'float': 'float 4s ease-in-out infinite',
+                        'scanline': 'scanline 8s linear infinite',
+                        'gradient-x': 'gradientX 6s ease infinite'
+                    },
+                    keyframes: {
+                        pulseGlow: {
+                            '0%, 100%': { opacity: '0.4', filter: 'blur(20px)' },
+                            '50%': { opacity: '0.8', filter: 'blur(30px)' }
+                        },
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-10px)' }
+                        },
+                        gradientX: {
+                            '0%, 100%': { 'background-size': '200% 200%', 'background-position': 'left center' },
+                            '50%': { 'background-size': '200% 200%', 'background-position': 'right center' }
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+      <link rel="icon" href="ProfeTechMike (1)-Photoroom.png">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+    <!-- Tone.js CDN for retro & arcade sound effects -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
+    
+    <style>
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #090d16;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1e293b;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #3b82f6;
+        }
+        
+        /* Glassmorphism Effects */
+        .glass-panel {
+            background: rgba(15, 23, 42, 0.65);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        
+        .glass-panel-hover:hover {
+            border-color: rgba(59, 130, 246, 0.4);
+            box-shadow: 0 0 25px rgba(59, 130, 246, 0.15);
+        }
+
+        /* Cyber grid background */
+        .bg-cyber-grid {
+            background-image: linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+                              linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+            background-size: 32px 32px;
+        }
+
+        /* Glowing text gradient */
+        .text-gradient {
+            background: linear-gradient(135deg, #60a5fa 0%, #a855f7 50%, #ec4899 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .text-gradient-gemini {
+            background: linear-gradient(90deg, #38bdf8, #818cf8, #c084fc, #38bdf8);
+            background-size: 300% 100%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: gradientX 6s ease infinite;
+        }
+
+        /* Code highlight line */
+        .code-line::before {
+            content: attr(data-line);
+            display: inline-block;
+            width: 1.8rem;
+            color: #475569;
+            font-size: 0.8rem;
+            user-select: none;
+        }
+    </style>
+</head>
+<body class="bg-gemini-dark text-slate-100 font-sans min-h-screen relative overflow-x-hidden selection:bg-gemini-500 selection:text-white">
+
+    <!-- Background Ambient Glow Shapes -->
+    <div class="fixed top-0 left-1/4 w-96 h-96 bg-blue-600/15 rounded-full blur-3xl pointer-events-none animate-pulse-glow z-0"></div>
+    <div class="fixed bottom-10 right-10 w-96 h-96 bg-purple-600/15 rounded-full blur-3xl pointer-events-none animate-pulse-glow z-0" style="animation-delay: 1.5s;"></div>
+    <div class="fixed inset-0 bg-cyber-grid pointer-events-none z-0"></div>
+
+    <!-- Navigation Header -->
+    <header class="sticky top-0 z-50 glass-panel border-b border-slate-800/80 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <!-- Logo -->
+                <a href="#hero" class="flex items-center gap-3 group sound-hover" onclick="playSound('click')">
+                    <div class="relative w-9 h-9 rounded-xl bg-gradient-to-tr from-blue-600 via-indigo-500 to-purple-500 p-[2px] shadow-lg shadow-blue-500/20 group-hover:shadow-blue-500/40 transition">
+                        <div class="w-full h-full bg-slate-950 rounded-[10px] flex items-center justify-center">
+                            <i class="fa-solid fa-code"></i>
+                        </div>
+                    </div>
+                    <span class="font-mono font-bold text-lg tracking-wider text-slate-100">
+                        PROFE<span class="text-cyan-400">&lt;TECHMIKE&gt;</span>
+                    </span>
+                </a>
+
+                <!-- Desktop Navigation Links -->
+                <nav class="hidden md:flex items-center gap-1 font-mono text-xs uppercase tracking-wider text-slate-300">
+                    <a href="#sobre-mi" class="px-3 py-2 rounded-lg hover:text-cyan-400 hover:bg-slate-800/60 transition sound-hover" onclick="playSound('hover')">// Sobre Mí</a>
+                    <a href="#habilidades" class="px-3 py-2 rounded-lg hover:text-cyan-400 hover:bg-slate-800/60 transition sound-hover" onclick="playSound('hover')">// Habilidades</a>
+                    <a href="#proyectos" class="px-3 py-2 rounded-lg hover:text-cyan-400 hover:bg-slate-800/60 transition sound-hover" onclick="playSound('hover')">// Proyectos</a>
+                    <a href="#servicios" class="px-3 py-2 rounded-lg hover:text-cyan-400 hover:bg-slate-800/60 transition sound-hover" onclick="playSound('hover')">// Servicios</a>
+                    <a href="#contacto" class="px-3 py-2 rounded-lg hover:text-cyan-400 hover:bg-slate-800/60 transition sound-hover" onclick="playSound('hover')">// Contacto</a>
+                </nav>
+
+                <!-- Actions Right (Sound Toggle & Status) -->
+                <div class="flex items-center gap-3">
+                    <!-- Sound Effects Switcher -->
+                    <button id="soundToggleBtn" onclick="toggleAudio()" title="Activar/Desactivar Sonidos de Videojuego" class="flex items-center gap-2 px-3 py-1.5 rounded-lg border border-slate-700 bg-slate-900/80 text-xs font-mono text-cyan-400 hover:border-cyan-500/50 hover:bg-slate-800 transition shadow-inner">
+                        <i id="soundIcon" class="fa-solid fa-volume-high text-cyan-400"></i>
+                        <span id="soundText" class="hidden sm:inline">SFX ON</span>
+                    </button>
+
+                    <!-- Status Badge -->
+                    <div class="hidden lg:flex items-center gap-2 px-3 py-1.5 rounded-full border border-emerald-500/30 bg-emerald-950/30 text-emerald-400 text-xs font-mono">
+                        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+                        <span>Available for Hire</span>
+                    </div>
+
+                    <!-- Mobile Menu Button -->
+                    <button id="mobileMenuBtn" onclick="toggleMobileMenu()" class="md:hidden p-2 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 focus:outline-none">
+                        <i class="fa-solid fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Navigation Menu Dropdown -->
+        <div id="mobileMenu" class="hidden md:hidden border-b border-slate-800 bg-slate-950/95 px-4 pt-2 pb-4 space-y-2 font-mono text-sm">
+            <a href="#sobre-mi" onclick="toggleMobileMenu(); playSound('click');" class="block px-3 py-2 rounded-md hover:bg-slate-800 text-slate-300 hover:text-cyan-400">// Sobre Mí</a>
+            <a href="#habilidades" onclick="toggleMobileMenu(); playSound('click');" class="block px-3 py-2 rounded-md hover:bg-slate-800 text-slate-300 hover:text-cyan-400">// Habilidades</a>
+            <a href="#proyectos" onclick="toggleMobileMenu(); playSound('click');" class="block px-3 py-2 rounded-md hover:bg-slate-800 text-slate-300 hover:text-cyan-400">// Proyectos</a>
+            <a href="#servicios" onclick="toggleMobileMenu(); playSound('click');" class="block px-3 py-2 rounded-md hover:bg-slate-800 text-slate-300 hover:text-cyan-400">// Servicios</a>
+            <a href="#contacto" onclick="toggleMobileMenu(); playSound('click');" class="block px-3 py-2 rounded-md hover:bg-slate-800 text-slate-300 hover:text-cyan-400">// Contacto</a>
+        </div>
+    </header>
+
+    <main class="relative z-10 space-y-24 pb-20">
+
+        <!-- Hero Section -->
+        <section id="hero" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 md:pt-20">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                
+                <!-- Left Column: Bio Intro -->
+                <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+                    <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-blue-500/30 bg-blue-500/10 text-blue-300 text-xs font-mono shadow-sm">
+                        <i class="fa-solid fa-wand-magic-sparkles text-purple-400"></i>
+                        <span>Freelance Soporte Técnico | Software ! Docente</span>
+                    </div>
+
+                    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-tight">
+                        Hola, soy <span class="text-gradient-gemini">Pablo Dev</span> 👋
+                        <br>
+                        <span class="text-2xl sm:text-3xl lg:text-4xl font-mono text-slate-300 font-normal">
+                            &gt; <span id="typing-effect" class="text-cyan-400"></span><span class="animate-pulse">|</span>
+                        </span>
+                    </h1>
+
+                    <p class="text-slate-300 text-base sm:text-lg max-w-2xl mx-auto lg:mx-0 leading-relaxed font-light">
+                       Ingeniero de Software y Soporte Integral | Experto en Desarrollo Multi-lenguaje, IA y Ciberseguridad
+                    </p>
+
+                    <!-- CTA Buttons -->
+                    <div class="flex flex-wrap items-center justify-center lg:justify-start gap-4 pt-2">
+                        <a href="#contacto" onclick="playSound('powerup')" class="px-6 py-3 rounded-xl bg-gradient-to-r from-blue-600 via-indigo-600 to-purple-600 text-white font-semibold shadow-lg shadow-blue-500/25 hover:shadow-blue-500/40 hover:scale-105 transition-all duration-200 flex items-center gap-2">
+                            <i class="fa-solid fa-paper-plane"></i>
+                            <span>Iniciar Proyecto</span>
+                        </a>
+
+                        <a href="#terminal-ai" onclick="playSound('click')" class="px-6 py-3 rounded-xl glass-panel text-slate-200 hover:text-cyan-400 hover:border-cyan-500/40 font-mono text-sm transition-all duration-200 flex items-center gap-2">
+                            <i class="fa-solid fa-terminal text-cyan-400"></i>
+                            <span>Probar Prompt AI</span>
+                        </a>
+
+                        <a href="https://wa.link/ilo3mu" target="_blank" onclick="playSound('coin')" class="px-4 py-3 rounded-xl bg-emerald-600/20 border border-emerald-500/40 text-emerald-400 hover:bg-emerald-600/30 hover:scale-105 transition-all flex items-center gap-2" title="Chat directo por WhatsApp">
+                            <i class="fa-brands fa-whatsapp text-lg"></i>
+                            <span class="font-mono text-xs hidden sm:inline">WhatsApp</span>
+                        </a>
+                    </div>
+
+                    <!-- Tech Stack Pills -->
+                    <div class="pt-6 border-t border-slate-800/80 flex flex-wrap items-center justify-center lg:justify-start gap-4 text-xs font-mono text-slate-400">
+                        <span>STACK TECH:</span>
+                        <span class="px-2.5 py-1 rounded-md bg-slate-800/80 border border-slate-700/50 text-slate-300"><i class="fa-brands fa-react text-cyan-400 mr-1"></i>React</span>
+                        <span class="px-2.5 py-1 rounded-md bg-slate-800/80 border border-slate-700/50 text-slate-300"><i class="fa-brands fa-node-js text-emerald-400 mr-1"></i>Node.js</span>
+                        <span class="px-2.5 py-1 rounded-md bg-slate-800/80 border border-slate-700/50 text-slate-300"><i class="fa-brands fa-python text-yellow-400 mr-1"></i>Python</span>
+                        <span class="px-2.5 py-1 rounded-md bg-slate-800/80 border border-slate-700/50 text-slate-300"><i class="fa-solid fa-brain text-purple-400 mr-1"></i>Gemini</span>
+                        <span class="px-2.5 py-1 rounded-md bg-slate-800/80 border border-slate-700/50 text-slate-300"><i class="fa-solid fa-brain text-purple-400 mr-1"></i>Chatgpt</span>
+                        <span class="px-3 py-1.5 rounded-lg bg-slate-800/80 border border-slate-700/50 text-slate-200 text-xs font-mono flex items-center gap-2 hover:border-orange-500/50 transition">
+    <i class="fa-brands fa-html5 text-orange-500 text-sm"></i> HTML5
+  </span>
+  <span class="px-3 py-1.5 rounded-lg bg-slate-800/80 border border-slate-700/50 text-slate-200 text-xs font-mono flex items-center gap-2 hover:border-blue-500/50 transition">
+    <i class="fa-brands fa-css3-alt text-blue-500 text-sm"></i> CSS3
+  </span>
+
+  <span class="px-3 py-1.5 rounded-lg bg-slate-800/80 border border-slate-700/50 text-slate-200 text-xs font-mono flex items-center gap-2 hover:border-yellow-500/50 transition">
+    <i class="fa-brands fa-js text-yellow-400 text-sm"></i> JavaScript
+  </span>
+
+  <span class="px-3 py-1.5 rounded-lg bg-slate-800/80 border border-slate-700/50 text-slate-200 text-xs font-mono flex items-center gap-2 hover:border-indigo-500/50 transition">
+    <i class="fa-brands fa-php text-indigo-400 text-sm"></i> PHP
+  </span>
+
+  <span class="px-3 py-1.5 rounded-lg bg-slate-800/80 border border-slate-700/50 text-slate-200 text-xs font-mono flex items-center gap-2 hover:border-red-500/50 transition">
+    <i class="fa-brands fa-java text-red-500 text-sm"></i> Java
+  </span>
+
+  <span class="px-3 py-1.5 rounded-lg bg-slate-800/80 border border-slate-700/50 text-slate-200 text-xs font-mono flex items-center gap-2 hover:border-cyan-500/50 transition">
+    <i class="fa-solid fa-code text-cyan-400 text-sm"></i> C++
+  </span>
+
+  <span class="px-3 py-1.5 rounded-lg bg-slate-800/80 border border-slate-700/50 text-slate-200 text-xs font-mono flex items-center gap-2 hover:border-teal-500/50 transition">
+    <i class="fa-solid fa-microchip text-teal-400 text-sm"></i> Arduino
+  </span>
+
+  <span class="px-3 py-1.5 rounded-lg bg-slate-800/80 border border-slate-700/50 text-slate-200 text-xs font-mono flex items-center gap-2 hover:border-red-600/50 transition">
+    <i class="fa-solid fa-file-word text-red-400 text-sm"></i> MS Office
+  </span>
+
+  <span class="px-3 py-1.5 rounded-lg bg-slate-800/80 border border-slate-700/50 text-slate-200 text-xs font-mono flex items-center gap-2 hover:border-sky-500/50 transition">
+    <i class="fa-solid fa-screwdriver-wrench text-sky-400 text-sm"></i> Soporte Técnico
+  </span>
+                        <span class="px-2.5 py-1 rounded-md bg-slate-800/80 border border-slate-700/50 text-slate-300"><i class="fa-solid fa-database text-blue-400 mr-1"></i>MySQL</span>
+                    </div>
+                </div>
+
+                <!-- Right Column: Profile Avatar & Holographic Frame -->
+                <div class="lg:col-span-5 flex justify-center">
+                    <div class="relative group">
+                        <!-- Holographic Orbit Glow -->
+                        <div class="absolute -inset-1 rounded-3xl bg-gradient-to-r from-cyan-500 via-indigo-500 to-purple-600 opacity-75 blur-xl group-hover:opacity-100 transition duration-1000 group-hover:duration-200 animate-tilt"></div>
+                        
+                        <!-- Main Card Frame -->
+                        <div class="relative w-72 h-80 sm:w-80 sm:h-96 rounded-3xl glass-panel p-4 flex flex-col items-center justify-between overflow-hidden border border-slate-700/60">
+                            
+                            <!-- Header status bar -->
+                            <div class="w-full flex items-center justify-between text-xs font-mono text-slate-400 pb-2 border-b border-slate-800">
+                                <span class="flex items-center gap-1.5">
+                                    <span class="w-2 h-2 rounded-full bg-cyan-400"></span> AI Core v3.1
+                                </span>
+                                <span>100% ONLINE</span>
+                            </div>
+
+                            <!-- Avatar Image Container with Hexagon/Glow styling -->
+                            <div class="relative my-auto">
+                                <div class="w-40 h-40 sm:w-48 sm:h-48 rounded-full overflow-hidden border-2 border-cyan-400/50 shadow-2xl p-1 bg-slate-900/80">
+                                    <!-- User Avatar Image -->
+                                    <img src="Perfil tecnico (1).png" alt="Foto de perfil Alex Dev" class="w-full h-full object-cover rounded-full grayscale hover:grayscale-0 transition duration-500 transform hover:scale-110">
+                                </div>
+                                <!-- Floating Badge -->
+                                <div class="absolute -bottom-2 -right-2 glass-panel border border-cyan-500/40 p-2.5 rounded-2xl shadow-xl animate-float">
+                                    <i class="fa-solid fa-gamepad text-cyan-400 text-xl"></i>
+                                </div>
+                            </div>
+
+                            <!-- Bottom Terminal Footer inside Avatar Card -->
+                            <div class="w-full bg-slate-950/80 rounded-xl p-2.5 border border-slate-800/80 text-center font-mono text-xs">
+                                <span class="text-slate-400">Role:</span>
+                                <span class="text-purple-400 font-semibold">Ingenieria en Sistemas Computacionales</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Interactive AI Prompt Assistant Section -->
+        <section id="terminal-ai" class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="glass-panel rounded-2xl border border-slate-700/80 shadow-2xl overflow-hidden">
+                <!-- Terminal Header Bar -->
+                <div class="bg-slate-950/90 px-4 py-3 border-b border-slate-800 flex items-center justify-between">
+                    <div class="flex items-center gap-2">
+                        <span class="w-3 h-3 rounded-full bg-red-500/80 inline-block"></span>
+                        <span class="w-3 h-3 rounded-full bg-yellow-500/80 inline-block"></span>
+                        <span class="w-3 h-3 rounded-full bg-emerald-500/80 inline-block"></span>
+                        <span class="ml-2 font-mono text-xs text-slate-400 flex items-center gap-2">
+                            <i class="fa-solid fa-sparkles text-purple-400"></i> Gemini AI Assistant (Dev Portfolio Bot)
+                        </span>
+                    </div>
+                    <span class="text-[10px] font-mono text-cyan-400 bg-cyan-950/50 px-2 py-0.5 rounded border border-cyan-800">
+                        gemini-3.1-flash-ready
+                    </span>
+                </div>
+
+                <!-- Chat Display Area -->
+                <div id="aiChatBox" class="p-4 sm:p-6 space-y-4 max-h-80 overflow-y-auto font-mono text-xs sm:text-sm bg-slate-950/50 min-h-[220px]">
+                    <!-- Bot Welcome Message -->
+                    <div class="flex items-start gap-3">
+                        <div class="w-8 h-8 rounded-lg bg-indigo-600/30 border border-indigo-500/50 flex items-center justify-center shrink-0 text-indigo-400">
+                            <i class="fa-solid fa-robot"></i>
+                        </div>
+                        <div class="glass-panel p-3.5 rounded-2xl rounded-tl-none border-slate-800 max-w-xl text-slate-300">
+                            ¡Hola! Soy el asistente virtual del portafolio. Hazme cualquier pregunta o selecciona una sugerencia rápida para saber más sobre proyectos, disponibilidad o habilidades.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Suggested Quick Prompts -->
+                <div class="px-4 py-2 bg-slate-900/60 border-t border-slate-800/60 flex flex-wrap gap-2 text-xs font-mono">
+                    <span class="text-slate-400 self-center">Prompts:</span>
+                    <button onclick="sendQuickPrompt('¿Cuáles son sus habilidades principales?')" class="px-2.5 py-1 rounded bg-slate-800 hover:bg-slate-700 text-cyan-300 border border-slate-700 transition sound-click">
+                        ⚡ Habilidades clave
+                    </button>
+                    <button onclick="sendQuickPrompt('¿Tiene disponibilidad para proyectos freelance?')" class="px-2.5 py-1 rounded bg-slate-800 hover:bg-slate-700 text-purple-300 border border-slate-700 transition sound-click">
+                        💼 Disponibilidad
+                    </button>
+                    <button onclick="sendQuickPrompt('¿Cómo integra Inteligencia Artificial en proyectos web?')" class="px-2.5 py-1 rounded bg-slate-800 hover:bg-slate-700 text-emerald-300 border border-slate-700 transition sound-click">
+                        🤖 Integración IA
+                    </button>
+                </div>
+
+                <!-- Prompt Input Bar -->
+                <div class="p-3 bg-slate-950 border-t border-slate-800 flex items-center gap-2">
+                    <span class="text-cyan-400 font-mono pl-2">&gt;</span>
+                    <input type="text" id="aiInputPrompt" placeholder="Pregunta algo al bot de Alex..." onkeypress="handlePromptKey(event)" class="w-full bg-transparent text-slate-100 placeholder-slate-500 focus:outline-none font-mono text-sm py-1.5">
+                    <button onclick="submitPrompt()" class="px-4 py-2 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white font-mono text-xs flex items-center gap-1.5 shadow transition sound-click">
+                        <span>Enviar</span>
+                        <i class="fa-solid fa-paper-plane text-[10px]"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sobre Mí (About Me) Section -->
+        <section id="sobre-mi" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-12">
+                <h2 class="font-mono text-xs text-cyan-400 tracking-widest uppercase mb-2">// 01. SYSTEM INFO</h2>
+                <h3 class="text-3xl sm:text-4xl font-extrabold text-white">Sobre Mí & Filosofía Dev</h3>
+                <p class="text-slate-400 mt-3 text-sm sm:text-base">
+                    Combinando la ingeniería de software moderna con el potencial creativo de la inteligencia artificial.
+                </p>
+            </div>
+
+            <!-- Cambia el contenedor principal por esta distribución de columnas -->
+<div class="glass-card p-6 md:p-8 rounded-2xl border border-slate-800 w-full max-w-5xl mx-auto md:col-span-full">
+    
+    <!-- Tarjeta "Acerca de mí" (ocupa 2 columnas en computadora para dar espacio al texto) -->
+    <div class="glass-card p-6 rounded-2xl lg:col-span-2 border border-slate-800 flex flex-col justify-between">
+        <div>
+            <div class="flex items-center gap-3 mb-4">
+                <div class="w-10 h-10 rounded-xl bg-blue-500/10 text-blue-400 flex items-center justify-center">
+                    <i class="fa-solid fa-clock-rotate-left text-lg"></i>
+                </div>
+                <h3 class="text-xl font-bold text-white">Acerca de mí</h3>
+            </div>
+                      Soy un informático freelance emprendedor y amante de la tecnología.
+
+Mi camino en la tecnología ha sido una constante evolución. Tras superar los primeros desafíos al egresar en 2021, decidí transformar cada puerta cerrada en una oportunidad de aprendizaje y crecimiento. 
+En 2024 di un paso decisivo al consolidarme como profesional Freelance, ofreciendo soluciones integrales en desarrollo de software a medida, diagnóstico y reparación de equipos, y optimización de infraestructura tecnológica.
+
+Mi pasión por la enseñanza y la tecnología me llevó en 2025 a fundar profetechmike, un proyecto educativo y startup con el que busco democratizar el conocimiento técnico y construir soluciones innovadoras para la comunidad.
+
+Me especializo en traducir necesidades complejas en sistemas funcionales, diagnosticar infraestructura y facilitar el aprendizaje de herramientas digitales. Busco constantemente nuevas oportunidades para aportar valor técnico, versatilidad y trabajo colaborativo.
+
+¿Buscas colaborar o impulsar un proyecto tecnológico? Hagamos contacto.
+Desarrollo Web/Software | Soporte Técnico & Redes | Docencia en Línea | Fundador de profetechmike.
+                    </p>
+                </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- Card 2: Experience -->
+                <div class="glass-panel glass-panel-hover p-6 rounded-2xl transition-all duration-300 relative group">
+                    <div class="w-12 h-12 rounded-xl bg-blue-500/10 border border-blue-500/30 flex items-center justify-center text-blue-400 text-xl mb-4 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-code"></i>
+                    </div>
+                    <h4 class="text-xl font-bold text-white mb-2 font-mono">Desarrollador Full-Stack</h4>
+                    <p class="text-slate-300 text-sm leading-relaxed">
+                       Cuento con tres años de experiencia como desarrollador freelance, especializado en el diseño y creación de aplicaciones móviles y sitios web en diversas plataformas. Durante este tiempo, he perfeccionado mis habilidades de programación y el dominio de múltiples lenguajes de desarrollo para entregar soluciones eficientes y a la medida.
+                    </p>
+                </div>
+
+                <!-- Card 2: AI Specialist -->
+                <div class="glass-panel glass-panel-hover p-6 rounded-2xl transition-all duration-300 relative group">
+                    <div class="w-12 h-12 rounded-xl bg-purple-500/10 border border-purple-500/30 flex items-center justify-center text-purple-400 text-xl mb-4 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-microchip"></i>
+                    </div>
+                    <h4 class="text-xl font-bold text-white mb-2 font-mono">AI Integrator & Prompt Engineer</h4>
+                    <p class="text-slate-300 text-sm leading-relaxed">
+                        Especialista en conectar modelos Gemini, ChatGPT y Claude a productos de software reales mediante APIs, agentes autónomos, RAG (Retrieval-Augmented Generation) y optimización de prompts.
+                    </p>
+                </div>
+
+                <!-- Card 3: Game Dev & UI Polish -->
+                <div class="glass-panel glass-panel-hover p-6 rounded-2xl transition-all duration-300 relative group">
+                    <div class="w-12 h-12 rounded-xl bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center text-emerald-400 text-xl mb-4 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-file-excel"></i>
+                    </div>
+                    <h4 class="text-xl font-bold text-white mb-2 font-mono">Formulas en Excel</h4>
+                    <p class="text-slate-300 text-sm leading-relaxed">
+                        Como freelancer, automatizo y mejoro la estructura de bases de datos en Excel a través del desarrollo de fórmulas, garantizando un procesamiento e ingreso de información exacto y ágil.
+                    </p>
+                </div>
+
+                 <div class="glass-panel glass-panel-hover p-6 rounded-2xl transition-all duration-300 relative group">
+                    <div class="w-12 h-12 rounded-xl bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center text-emerald-400 text-xl mb-4 group-hover:scale-110 transition-transform">
+                   <i class="fa-solid fa-file-word" style="color: blue;"></i>
+                    </div>
+                    <h4 class="text-xl font-bold text-white mb-2 font-mono">Documentación</h4>
+                    <p class="text-slate-300 text-sm leading-relaxed">
+                        Especialista independiente en la creación de documentación técnica, diseño gráfico básico, automatización de fórmulas y diagramas estructurados en Microsoft Word.
+                    </p>
+                </div>
+
+                <div class="glass-panel glass-panel-hover p-6 rounded-2xl transition-all duration-300 relative group">
+                    <div class="w-12 h-12 rounded-xl bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center text-emerald-400 text-xl mb-4 group-hover:scale-110 transition-transform">
+                   <i class="fa-solid fa-file-powerpoint" style="color: #D24726;"></i>
+                    </div>
+                    <h4 class="text-xl font-bold text-white mb-2 font-mono">Presentaciones</h4>
+                    <p class="text-slate-300 text-sm leading-relaxed">
+                        Como diseñador freelance, transformo ideas en presentaciones visuales e impactantes en PowerPoint.
+                    </p>
+                </div>
+
+                <div class="glass-panel glass-panel-hover p-6 rounded-2xl transition-all duration-300 relative group">
+                    <div class="w-12 h-12 rounded-xl bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center text-emerald-400 text-xl mb-4 group-hover:scale-110 transition-transform">
+                   <i class="fa-solid fa-diagram-project" style="color: #00e0f9;"></i>
+                    </div>
+                    <h4 class="text-xl font-bold text-white mb-2 font-mono">Algorítmo</h4>
+                    <p class="text-slate-300 text-sm leading-relaxed">
+                        Desarrollo algoritmos, diagramas de flujo y pseudocódigo de forma freelance.
+                    </p>
+                </div>
+
+                <div class="glass-panel glass-panel-hover p-6 rounded-2xl transition-all duration-300 relative group">
+                    <div class="w-12 h-12 rounded-xl bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center text-emerald-400 text-xl mb-4 group-hover:scale-110 transition-transform">
+                   <i class="fa-solid fa-screwdriver-wrench" style="color: #00e0f9;"></i>
+                    </div>
+                    <h4 class="text-xl font-bold text-white mb-2 font-mono">Soporte Técnico</h4>
+                    <p class="text-slate-300 text-sm leading-relaxed">
+                        Cuento con experiencia en diagnóstico de hardware y software, optimización de rendimiento (actualización de memoria RAM y SSD), formateo de sistemas operativos e instalación de drivers. Adicionalmente, configuro unidades externas y herramientas booteables, aplicando buenas prácticas de ciberseguridad para proteger la información del usuario.
+                    </p>
+                </div>
+
+                <div class="glass-panel glass-panel-hover p-6 rounded-2xl transition-all duration-300 relative group">
+                    <div class="w-12 h-12 rounded-xl bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center text-emerald-400 text-xl mb-4 group-hover:scale-110 transition-transform">
+                   <i class="fa-solid fa-database" style="color: #00d0ff;"></i>
+                    </div>
+                    <h4 class="text-xl font-bold text-white mb-2 font-mono">Base de Datos</h4>
+                    <p class="text-slate-300 text-sm leading-relaxed">
+                       Experto en arquitectura de datos, creación de diagramas entidad-relación y desarrollo en MySQL.
+                    </p>
+                </div>
+
+                 <div class="glass-panel glass-panel-hover p-6 rounded-2xl transition-all duration-300 relative group">
+                    <div class="w-12 h-12 rounded-xl bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center text-emerald-400 text-xl mb-4 group-hover:scale-110 transition-transform">
+                   <i class="fa-solid fa-robot" style="color: #00d0ff;"></i>
+                    </div>
+                    <h4 class="text-xl font-bold text-white mb-2 font-mono">Robótica</h4>
+                    <p class="text-slate-300 text-sm leading-relaxed">
+                       Como freelancer, disfruto dar vida a proyectos de robótica casera utilizando Arduino.
+                    </p>
+                </div>
+            </div>
+
+         <!-- Tarjeta de Estadísticas (1 columna en computadora) -->
+    <div class="glass-card p-6 rounded-2xl border border-slate-800 flex flex-col justify-center">
+        <div class="grid grid-cols-2 gap-4 text-center">
+            <div>
+                <span class="text-3xl font-extrabold text-cyan-400 block">+25</span>
+                <span class="text-[10px] font-mono text-slate-400 uppercase tracking-wider">Proyectos Completados</span>
+            </div>
+            <div>
+                <span class="text-3xl font-extrabold text-indigo-400 block">3</span>
+                <span class="text-[10px] font-mono text-slate-400 uppercase tracking-wider">Años Experiencia</span>
+            </div>
+            <div>
+                <span class="text-3xl font-extrabold text-emerald-400 block">100%</span>
+                <span class="text-[10px] font-mono text-slate-400 uppercase tracking-wider">Satisfacción Cliente</span>
+            </div>
+            <div>
+                <span class="text-3xl font-extrabold text-amber-400 block">52</span>
+                <span class="text-[10px] font-mono text-slate-400 uppercase tracking-wider">Commits en GitHub</span>
+            </div>
+        </div>
+    </div>
+</div>
+        </section>
+
+        <!-- Habilidades (Skills) Section -->
+        <section id="habilidades" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-12">
+                <h2 class="font-mono text-xs text-cyan-400 tracking-widest uppercase mb-2">// 02. TECH MATRIX</h2>
+                <h3 class="text-3xl sm:text-4xl font-extrabold text-white">Habilidades & Tecnologías</h3>
+                <p class="text-slate-400 mt-3 text-sm sm:text-base">
+                    Dominio de herramientas modernas para el desarrollo de software completo e inteligencias artificiales.
+                </p>
+            </div>
+
+            <!-- Category Tabs / Filter Chips -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+
+                <!-- Frontend Stack -->
+                <div class="glass-panel p-6 rounded-2xl border border-slate-800 space-y-4">
+                    <div class="flex items-center gap-3 border-b border-slate-800 pb-3">
+                        <i class="fa-solid fa-desktop text-cyan-400 text-lg"></i>
+                        <h4 class="font-mono font-bold text-slate-200">Frontend Dev</h4>
+                    </div>
+                    <div class="space-y-3 font-mono text-xs">
+                        <div>
+                            <div class="flex justify-between mb-1">
+                                <span class="text-slate-300">HTML5 / CSS3</span>
+                                <span class="text-cyan-400">90%</span>
+                            </div>
+                            <div class="w-full bg-slate-900 rounded-full h-2">
+                                <div class="bg-cyan-400 h-2 rounded-full" style="width: 90%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between mb-1">
+                                <span class="text-slate-300">JavaScript</span>
+                                <span class="text-cyan-400">86%</span>
+                            </div>
+                            <div class="w-full bg-slate-900 rounded-full h-2">
+                                <div class="bg-cyan-400 h-2 rounded-full" style="width: 86%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between mb-1">
+                                <span class="text-slate-300">React.js / Next.js</span>
+                                <span class="text-cyan-400">80%</span>
+                            </div>
+                            <div class="w-full bg-slate-900 rounded-full h-2">
+                                <div class="bg-cyan-400 h-2 rounded-full" style="width: 80%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Backend Stack -->
+                <div class="glass-panel p-6 rounded-2xl border border-slate-800 space-y-4">
+                    <div class="flex items-center gap-3 border-b border-slate-800 pb-3">
+                        <i class="fa-solid fa-server text-indigo-400 text-lg"></i>
+                        <h4 class="font-mono font-bold text-slate-200">Backend & APIs</h4>
+                    </div>
+                    <div class="space-y-3 font-mono text-xs">
+                        <div>
+                            <div class="flex justify-between mb-1">
+                                <span class="text-slate-300">Node.js / Express</span>
+                                <span class="text-indigo-400">80%</span>
+                            </div>
+                            <div class="w-full bg-slate-900 rounded-full h-2">
+                                <div class="bg-indigo-400 h-2 rounded-full" style="width: 80%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between mb-1">
+                                <span class="text-slate-300">Python</span>
+                                <span class="text-indigo-400">85%</span>
+                            </div>
+                            <div class="w-full bg-slate-900 rounded-full h-2">
+                                <div class="bg-indigo-400 h-2 rounded-full" style="width: 85%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between mb-1">
+                                <span class="text-slate-300">MySQL</span>
+                                <span class="text-indigo-400">88%</span>
+                            </div>
+                            <div class="w-full bg-slate-900 rounded-full h-2">
+                                <div class="bg-indigo-400 h-2 rounded-full" style="width: 88%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- AI & Machine Learning -->
+                <div class="glass-panel p-6 rounded-2xl border border-slate-800 space-y-4">
+                    <div class="flex items-center gap-3 border-b border-slate-800 pb-3">
+                        <i class="fa-solid fa-brain text-purple-400 text-lg"></i>
+                        <h4 class="font-mono font-bold text-slate-200">IA</h4>
+                    </div>
+                    <div class="space-y-3 font-mono text-xs">
+                        <div>
+                            <div class="flex justify-between mb-1">
+                                <span class="text-slate-300">Gemini</span>
+                                <span class="text-purple-400">95%</span>
+                            </div>
+                            <div class="w-full bg-slate-900 rounded-full h-2">
+                                <div class="bg-purple-400 h-2 rounded-full" style="width: 95%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between mb-1">
+                                <span class="text-slate-300">OpenAI API </span>
+                                <span class="text-purple-400">90%</span>
+                            </div>
+                            <div class="w-full bg-slate-900 rounded-full h-2">
+                                <div class="bg-purple-400 h-2 rounded-full" style="width: 90%"></div>
+                            </div>
+                        </div>
+                       
+                    </div>
+                </div>
+
+                <div class="glass-panel p-6 rounded-2xl border border-slate-800 space-y-4">
+                    <div class="flex items-center gap-3 border-b border-slate-800 pb-3">
+                        <i class="fa-brands fa-microsoft text-orange-500 text-lg"></i>
+                        <h4 class="font-mono font-bold text-slate-200">Microsoft Office & Técnico</h4>
+                    </div>
+                    <div class="space-y-3 font-mono text-xs">
+                        <div>
+                            <div class="flex justify-between mb-1">
+                                <span class="text-slate-300">Word</span>
+                                <span class="text-white-400">100%</span>
+                            </div>
+                            <div class="w-full bg-slate-900 rounded-full h-2">
+                                <div class="bg-blue-400 h-2 rounded-full" style="width: 100%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between mb-1">
+                                <span class="text-slate-300">Excel</span>
+                                <span class="text-white-400">96%</span>
+                            </div>
+                            <div class="w-full bg-slate-900 rounded-full h-2">
+                                <div class="bg-green-400 h-2 rounded-full" style="width: 96%"></div>
+                            </div>
+                        </div>
+                         <div>
+                            <div class="flex justify-between mb-1">
+                                <span class="text-slate-300">PowerPoint</span>
+                                <span class="text-white-400">96%</span>
+                            </div>
+                            <div class="w-full bg-slate-900 rounded-full h-2">
+                                <div class="bg-orange-400 h-2 rounded-full" style="width: 96%"></div>
+                            </div>
+                        </div>
+                        
+                    </div>
+                </div>
+
+                <!-- DevOps & Tools -->
+                <div class="glass-panel p-6 rounded-2xl border border-slate-800 space-y-4">
+                    <div class="flex items-center gap-3 border-b border-slate-800 pb-3">
+                        <i class="fa-solid fa-cloud text-emerald-400 text-lg"></i>
+                        <h4 class="font-mono font-bold text-slate-200">Algorìtmo & Lenguajes</h4>
+                    </div>
+                    <div class="space-y-3 font-mono text-xs">
+                        <div>
+                            <div class="flex justify-between mb-1">
+                                <span class="text-slate-300">Git / GitHub Actions</span>
+                                <span class="text-emerald-400">90%</span>
+                            </div>
+                            <div class="w-full bg-slate-900 rounded-full h-2">
+                                <div class="bg-emerald-400 h-2 rounded-full" style="width: 90%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between mb-1">
+                                <span class="text-slate-300">Java</span>
+                                <span class="text-emerald-400">86%</span>
+                            </div>
+                            <div class="w-full bg-slate-900 rounded-full h-2">
+                                <div class="bg-emerald-400 h-2 rounded-full" style="width: 86%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between mb-1">
+                                <span class="text-slate-300">C++</span>
+                                <span class="text-emerald-400">88%</span>
+                            </div>
+                            <div class="w-full bg-slate-900 rounded-full h-2">
+                                <div class="bg-emerald-400 h-2 rounded-full" style="width: 88%"></div>
+                            </div>
+                        </div>
+                         <div class="flex justify-between mb-1">
+                                <span class="text-slate-300">PHP</span>
+                                <span class="text-emerald-400">80%</span>
+                            </div>
+                            <div class="w-full bg-slate-900 rounded-full h-2">
+                                <div class="bg-emerald-400 h-2 rounded-full" style="width: 80%"></div>
+                            </div>
+                        <div class="flex justify-between mb-1">
+                                <span class="text-slate-300">Arduino</span>
+                                <span class="text-emerald-400">80%</span>
+                            </div>
+                            <div class="w-full bg-slate-900 rounded-full h-2">
+                                <div class="bg-emerald-400 h-2 rounded-full" style="width: 80%"></div>
+                            </div>
+                          <div class="flex justify-between mb-1">
+                                <span class="text-slate-300">Diagramas de Flujo & Clases</span>
+                                <span class="text-emerald-400">87%</span>
+                            </div>
+                            <div class="w-full bg-slate-900 rounded-full h-2">
+                                <div class="bg-emerald-400 h-2 rounded-full" style="width: 87%"></div>
+                            </div>
+                            <div class="flex justify-between mb-1">
+                                <span class="text-slate-300">Pseudocódigo</span>
+                                <span class="text-emerald-400">87%</span>
+                            </div>
+                            <div class="w-full bg-slate-900 rounded-full h-2">
+                                <div class="bg-emerald-400 h-2 rounded-full" style="width: 87%"></div>
+                            </div>    
+                    </div>
+                    
+                </div>
+
+            </div>
+        <br>
+            <div class="glass-panel p-6 rounded-2xl border border-slate-800 space-y-4">
+                    <div class="flex items-center gap-3 border-b border-slate-800 pb-3">
+                        <i class="fa-solid fa-screwdriver-wrench" style="color: #00e0f9;"></i>
+                        <h4 class="font-mono font-bold text-slate-200">Soporte Técnico</h4>
+                    </div>
+                    <div class="space-y-3 font-mono text-xs">
+                        <div>
+                            <div class="flex justify-between mb-1">
+                                <span class="text-slate-300">Computadoras</span>
+                                <span class="text-white-400">100%</span>
+                            </div>
+                            <div class="w-full bg-slate-900 rounded-full h-2">
+                                <div class="bg-blue-400 h-2 rounded-full" style="width: 100%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between mb-1">
+                                <span class="text-slate-300">Ciberseguridad</span>
+                                <span class="text-white-400">90%</span>
+                            </div>
+                            <div class="w-full bg-slate-900 rounded-full h-2">
+                                <div class="bg-blue-400 h-2 rounded-full" style="width: 90%"></div>
+                            </div>
+                        </div>
+                       
+                    </div>
+                </div>
+        </section>
+
+        <!-- Proyectos (Projects) Section -->
+        <section id="proyectos" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-10">
+                <h2 class="font-mono text-xs text-cyan-400 tracking-widest uppercase mb-2">// 03. PORTFOLIO SHOWCASE</h2>
+                <h3 class="text-3xl sm:text-4xl font-extrabold text-white">Proyectos Destacados</h3>
+                <p class="text-slate-400 mt-3 text-sm sm:text-base">
+                  Te muestro los proyectos los que he trabajado.
+                </p>
+            </div>
+
+            <!-- Filter Buttons -->
+            <div class="flex justify-center flex-wrap gap-2 mb-10 font-mono text-xs">
+                <button onclick="filterProjects('all')" class="project-filter-btn active px-4 py-2 rounded-xl bg-blue-600 text-white shadow">Todos</button>
+                <button onclick="filterProjects('ai')" class="project-filter-btn px-4 py-2 rounded-xl glass-panel text-slate-300 hover:text-white">Docentes</button>
+                <button onclick="filterProjects('fullstack')" class="project-filter-btn px-4 py-2 rounded-xl glass-panel text-slate-300 hover:text-white">Windows</button>
+                <button onclick="filterProjects('games')" class="project-filter-btn px-4 py-2 rounded-xl glass-panel text-slate-300 hover:text-white">Videojuegos / Interactive</button>
+            </div>
+
+            <!-- Projects Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8" id="projectsGrid">
+
+                <!-- Project Item 1 -->
+                <div class="project-card glass-panel glass-panel-hover rounded-2xl overflow-hidden border border-slate-800 flex flex-col justify-between" data-category="ai">
+                    <div>
+                        <div class="relative h-48 overflow-hidden group">
+                            <img src="Miniatura de YouTube Influencer Gamer Simple Gris.png" alt="Gemini Code Assistant" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                            <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/40 to-transparent"></div>
+                            <span class="absolute top-3 right-3 px-2.5 py-1 rounded-md bg-purple-900/80 border border-purple-500/50 text-purple-300 font-mono text-[10px]">
+                                <i class="fa-solid fa-sparkles mr-1"></i>Aplicación Evaluacón Docente
+                            </span>
+                        </div>
+                        <div class="p-6">
+                            <h4 class="text-xl font-bold text-white mb-2 font-mono">Aplicación Evaluacón Docente</h4>
+                            <p class="text-slate-300 text-sm leading-relaxed mb-4">
+                               Una herramienta de software hecha por y para docentes. 💻Olvídate de los procesos confusos. Nuestra app calcula al instante la evaluación continua, el total de aciertos, los puntos extra y detecta automáticamente quién exentó el examen. 
+                               <ul>
+                               <li>✅ Precisión matemática garantizada.</li> 
+                               <li>✅ Ahorro de horas de trabajo administrativo.</li> 
+                               <li>✅ Fácil de usar (Calcular, Borrar y Listo). Te muestro el diseño de la aplicacion.</li>
+                            </ul>
+                            </p>
+                            <div class="flex flex-wrap gap-2 font-mono text-[11px] text-cyan-400 mb-4">
+                                <span>#Java</span> <span>#GeminiAPI</span> <span>#UI</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="px-6 pb-6 pt-0 flex items-center justify-between font-mono text-xs border-t border-slate-800/60 mt-auto">
+                        
+                        <a href="https://github.com/Pablo-ProfeTechMike/Evaluacion" target="_blank" class="text-slate-400 hover:text-white transition flex items-center gap-1 sound-click">
+                            <i class="fa-brands fa-github"></i> GitHub
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Project Item 2 -->
+                <div class="project-card glass-panel glass-panel-hover rounded-2xl overflow-hidden border border-slate-800 flex flex-col justify-between" data-category="fullstack">
+                    <div>
+                        <div class="relative h-48 overflow-hidden group">
+                            <img src="Bateria.png" alt="Cyber Analytics Dashboard" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                            <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/40 to-transparent"></div>
+                            <span class="absolute top-3 right-3 px-2.5 py-1 rounded-md bg-blue-900/80 border border-blue-500/50 text-blue-300 font-mono text-[10px]">
+                                Laptop
+                            </span>
+                        </div>
+                        <div class="p-6">
+                            <h4 class="text-xl font-bold text-white mb-2 font-mono">Alarma de Batería</h4>
+                            <p class="text-slate-300 text-sm leading-relaxed mb-4">
+                                Son para las laptops compatible con Windows 8/10/11. Es una forma que pueda detectar el porcentaje de la bateria de la laptop.
+                            </p>
+                            <div class="flex flex-wrap gap-2 font-mono text-[11px] text-cyan-400 mb-4">
+                                <span>#Python</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="px-6 pb-6 pt-0 flex items-center justify-between font-mono text-xs border-t border-slate-800/60 mt-auto">
+                        
+                        <a href="https://github.com/Pablo-ProfeTechMike/Alarma-de-Bateria-" target="_blank" class="text-slate-400 hover:text-white transition flex items-center gap-1 sound-click">
+                            <i class="fa-brands fa-github"></i> GitHub
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Project Item 3 -->
+                <div class="project-card glass-panel glass-panel-hover rounded-2xl overflow-hidden border border-slate-800 flex flex-col justify-between" data-category="games">
+                    <div>
+                        <div class="relative h-48 overflow-hidden group">
+                            <img src="sheldon.png" alt="Retro Synth Arcade" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                            <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/40 to-transparent"></div>
+                            <span class="absolute top-3 right-3 px-2.5 py-1 rounded-md bg-emerald-900/80 border border-emerald-500/50 text-emerald-300 font-mono text-[10px]">
+                                Sheldon Cooper
+                            </span>
+                        </div>
+                        <div class="p-6">
+                            <h4 class="text-xl font-bold text-white mb-2 font-mono"> Gánale a Sheldon Cooper | Rock, Paper, Scissors, Lizard, Spock (RPSLS)</h4>
+                            <p class="text-slate-300 text-sm leading-relaxed mb-4">
+                               Gánale a Sheldon Cooper es una aplicación web interactiva inspirada en la popular variante del clásico juego de "Piedra, Papel o Tijera", inmortalizada por el personaje de Sheldon Cooper en la serie The Big Bang Theory.
+                            </p>
+                            <div class="flex flex-wrap gap-2 font-mono text-[11px] text-cyan-400 mb-4">
+                                <span>#HTML5</span> <span>#JS</span> <span>#CSS3</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="px-6 pb-6 pt-0 flex items-center justify-between font-mono text-xs border-t border-slate-800/60 mt-auto">
+                        
+                        <a href="https://github.com/Pablo-ProfeTechMike/Sheldon-Copper-G-nale-" target="_blank" class="text-slate-400 hover:text-white transition flex items-center gap-1 sound-click">
+                            <i class="fa-brands fa-github"></i> GitHub
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Servicios (Services) Section -->
+        <section id="servicios" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-12">
+                <h2 class="font-mono text-xs text-cyan-400 tracking-widest uppercase mb-2">// 04. SOLUTIONS</h2>
+                <h3 class="text-3xl sm:text-4xl font-extrabold text-white">Servicios Profesionales</h3>
+                <p class="text-slate-400 mt-3 text-sm sm:text-base">
+                    Transformo ideas complejas en software funcional, rápido y optimizado para conversión.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Service 1 -->
+                <div class="glass-panel p-8 rounded-2xl border border-slate-800 hover:border-blue-500/50 transition duration-300 flex flex-col justify-between group">
+                    <div>
+                        <div class="w-14 h-14 rounded-2xl bg-blue-600/20 border border-blue-500/40 flex items-center justify-center text-blue-400 text-2xl mb-6 group-hover:scale-110 transition">
+                            <i class="fa-solid fa-laptop-code"></i>
+                        </div>
+                        <h4 class="text-xl font-bold text-white mb-3 font-mono">Desarrollo Web Full-Stack</h4>
+                        <p class="text-slate-300 text-sm leading-relaxed mb-6">
+                           Impulsamos tu negocio digital con páginas web rápidas, atractivas y adaptadas a celulares-computadoras, además de aplicaciones móviles funcionales que enamoran a tus usuarios.
+                        </p>
+                    </div>
+                    <a href="#contacto" onclick="playSound('click')" class="inline-flex items-center gap-2 font-mono text-xs text-cyan-400 hover:text-cyan-300">
+                        <span>Solicitar Cotización</span> <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+                </div>
+
+                <!-- Service 2 -->
+                <div class="glass-panel p-8 rounded-2xl border border-slate-800 hover:border-purple-500/50 transition duration-300 flex flex-col justify-between group relative">
+                    <div class="absolute -top-3 right-6 px-3 py-1 rounded-full bg-purple-900/80 border border-purple-500/50 text-purple-300 text-[10px] font-mono">
+                        POPULAR
+                    </div>
+                    <div>
+                        <div class="w-14 h-14 rounded-2xl bg-purple-600/20 border border-purple-500/40 flex items-center justify-center text-purple-400 text-2xl mb-6 group-hover:scale-110 transition">
+                            <i class="fa-solid fa-robot"></i>
+                        </div>
+                        <h4 class="text-xl font-bold text-white mb-3 font-mono">Integración de IA & LLMs</h4>
+                        <p class="text-slate-300 text-sm leading-relaxed mb-6">
+                            Implementación de bots conversacionales, asistentes virtuales de soporte, automatizaciones de procesos con Gemini o OpenAI, e integración de voz sintetizada.
+                        </p>
+                    </div>
+                    <a href="#contacto" onclick="playSound('click')" class="inline-flex items-center gap-2 font-mono text-xs text-purple-400 hover:text-purple-300">
+                        <span>Solicitar Cotización</span> <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+                </div>
+
+                <!-- Service 3 -->
+                <div class="glass-panel p-8 rounded-2xl border border-slate-800 hover:border-sky-500 transition duration-300 flex flex-col justify-between group">
+                    <div>
+                        <div class="w-14 h-14 rounded-2xl bg-blue-600/20 border border-blue-500/40 flex items-center justify-center text-blue-400 text-2xl mb-6 group-hover:scale-110 transition">
+                           <i class="fa-solid fa-computer"></i>
+                        </div>
+                        <h4 class="text-xl font-bold text-white mb-3 font-mono">Soporte Técnico</h4>
+                        <p class="text-slate-300 text-sm leading-relaxed mb-6">
+                            Servicios profesionales de soporte técnico informático, que incluyen el diagnóstico y formateo de computadoras, instalación de software y drivers, y optimización de dispositivos de almacenamiento como USB y discos externos. Además, implemento soluciones de ciberseguridad para proteger tu equipo y tus datos frente a cualquier amenaza.
+                        </p>
+                    </div>
+                    <a href="#contacto" onclick="playSound('click')" class="inline-flex items-center gap-2 font-mono text-xs text-blue-600  hover:text-emerald-300">
+                        <span>Solicitar Cotización</span> <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+                </div>
+
+                <!-- Service 4 -->
+                <div class="glass-panel p-8 rounded-2xl border border-slate-800 hover:border-sky-500 transition duration-300 flex flex-col justify-between group">
+                    <div>
+                        <div class="w-14 h-14 rounded-2xl bg-blue-600/20 border border-emerald-500/40 flex items-center justify-center text-emerald-400 text-2xl mb-6 group-hover:scale-110 transition">
+                          <i class="fa-solid fa-file-word" style="color: #006afe;"></i> 
+                        </div>
+                        <h4 class="text-xl font-bold text-white mb-3 font-mono">Documentación</h4>
+                        <p class="text-slate-300 text-sm leading-relaxed mb-6">
+                            Servicio profesional de redacción y documentación en Word. Transformamos tus ideas en textos claros, sin errores y listos para presentar. ¡Te hacemos tu documento!
+                        </p>
+                    </div>
+                    <a href="#contacto" onclick="playSound('click')" class="inline-flex items-center gap-2 font-mono text-xs text-blue-600 hover:text-emerald-300">
+                        <span>Solicitar Cotización</span> <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+                </div>
+
+                 <!-- Service 5 -->
+                <div class="glass-panel p-8 rounded-2xl border border-slate-800 hover:border-emerald-500/50 transition duration-300 flex flex-col justify-between group">
+                    <div>
+                        <div class="w-14 h-14 rounded-2xl bg-emerald-600/20 border border-emerald-500/40 flex items-center justify-center text-emerald-400 text-2xl mb-6 group-hover:scale-110 transition">
+                          <i class="fa-solid fa-file-excel" style="color: #107C41;"></i>
+                        </div>
+                        <h4 class="text-xl font-bold text-white mb-3 font-mono">Capturista de datos </h4>
+                        <p class="text-slate-300 text-sm leading-relaxed mb-6">
+                          Técnico en Captura y Procesamiento de Datos. Experiencia en la organización eficiente de información masiva en Excel, con un enfoque en la automatización de procesos mediante fórmulas avanzadas y la representación visual de métricas clave a través de tableros y gráficos dinámicos.
+                        </p>
+                    </div>
+                    <a href="#contacto" onclick="playSound('click')" class="inline-flex items-center gap-2 font-mono text-xs text-emerald-400 hover:text-emerald-300">
+                        <span>Solicitar Cotización</span> <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+                </div>
+
+                  <!-- Service 6 -->
+                <div class="glass-panel p-8 rounded-2xl border border-slate-800 hover:border-orange-500/50 transition duration-300 flex flex-col justify-between group">
+                    <div>
+                        <div class="w-14 h-14 rounded-2xl bg-emerald-600/20 border border-orange-500/50 flex items-center justify-center text-emerald-400 text-2xl mb-6 group-hover:scale-110 transition">
+                         <i class="fa-solid fa-file-powerpoint" style="color: #D24726;"></i>
+                        </div>
+                        <h4 class="text-xl font-bold text-white mb-3 font-mono">Presentaciones </h4>
+                        <p class="text-slate-300 text-sm leading-relaxed mb-6">
+                          Técnico en Captura y Procesamiento de Datos. Experiencia en la organización eficiente de información masiva en Excel, con un enfoque en la automatización de procesos mediante fórmulas avanzadas y la representación visual de métricas clave a través de tableros y gráficos dinámicos.
+                        </p>
+                    </div>
+                    <a href="#contacto" onclick="playSound('click')" class="inline-flex items-center gap-2 font-mono text-xs text-orange-400 hover:text-emerald-300">
+                        <span>Solicitar Cotización</span> <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+                </div>
+
+                 <!-- Service 7 -->
+                <div class="glass-panel p-8 rounded-2xl border border-slate-800 hover:border-green-500/50 transition duration-300 flex flex-col justify-between group">
+                    <div>
+                        <div class="w-14 h-14 rounded-2xl bg-emerald-600/20 border border-green-500/50 flex items-center justify-center text-emerald-400 text-2xl mb-6 group-hover:scale-110 transition">
+                         <i class="fa-solid fa-diagram-project"></i>
+                        </div>
+                        <h4 class="text-xl font-bold text-white mb-3 font-mono">Diagramas </h4>
+                        <p class="text-slate-300 text-sm leading-relaxed mb-6">
+                          Servicio de Modelado y Diagramación TécnicaAyudo a programadores, arquitectos de software y empresas a visualizar sus ideas. Diseño diagramas de flujo legibles, diagramas de clases (UML) precisos y modelos entidad-relación optimizados para bases de datos. Documentación profesional que acelera el desarrollo.
+                        </p>
+                    </div>
+                    <a href="#contacto" onclick="playSound('click')" class="inline-flex items-center gap-2 font-mono text-xs text-green-400 hover:text-emerald-300">
+                        <span>Solicitar Cotización</span> <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+                </div>
+
+                 <!-- Service 8 -->
+                <div class="glass-panel p-8 rounded-2xl border border-slate-800 hover:border-sky-500 transition duration-300 flex flex-col justify-between group">
+                    <div>
+                        <div class="w-14 h-14 rounded-2xl bg-blue-600/20 border border-sky-500 flex items-center justify-center text-emerald-400 text-2xl mb-6 group-hover:scale-110 transition">
+                         <i class="fa-solid fa-database" style="color: #0088ff;"></i>
+                        </div>
+                        <h4 class="text-xl font-bold text-white mb-3 font-mono">Base de Datos</h4>
+                        <p class="text-slate-300 text-sm leading-relaxed mb-6">
+                          El servicio de creación de bases de datos en MySQL consiste en diseñar, estructurar e implementar un almacenamiento de datos seguro, optimizado y adaptado a las necesidades de tu aplicación o negocio.
+                        </p>
+                    </div>
+                    <a href="#contacto" onclick="playSound('click')" class="inline-flex items-center gap-2 font-mono text-xs text-sky-400 hover:text-emerald-300">
+                        <span>Solicitar Cotización</span> <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+                </div>
+
+                 <!-- Service 9 -->
+                <div class="glass-panel p-8 rounded-2xl border border-slate-800 hover:border-sky-500 transition duration-300 flex flex-col justify-between group">
+                    <div>
+                        <div class="w-14 h-14 rounded-2xl bg-blue-600/20 border border-sky-500 flex items-center justify-center text-emerald-400 text-2xl mb-6 group-hover:scale-110 transition">
+                         <i class="fa-solid fa-robot" style="color: #0088ff;"></i>
+                        </div>
+                        <h4 class="text-xl font-bold text-white mb-3 font-mono">Robótica</h4>
+                        <p class="text-slate-300 text-sm leading-relaxed mb-6">
+                          ¡Armamos tu propio robot casero con Arduino! Diseñamos y construimos tu proyecto a la medida.
+                        </p>
+                    </div>
+                    <a href="#contacto" onclick="playSound('click')" class="inline-flex items-center gap-2 font-mono text-xs text-sky-400 hover:text-emerald-300">
+                        <span>Solicitar Cotización</span> <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contacto & Redes Sociales Section -->
+        <section id="contacto" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 glass-panel p-8 sm:p-12 rounded-3xl border border-slate-800">
+                
+                <!-- Left: Info & Social Links -->
+                <div class="lg:col-span-5 space-y-8">
+                    <div>
+                        <h2 class="font-mono text-xs text-cyan-400 tracking-widest uppercase mb-2">// 05. GET IN TOUCH</h2>
+                        <h3 class="text-3xl font-extrabold text-white">¿Tienes un proyecto en mente?</h3>
+                        <p class="text-slate-300 mt-3 text-sm leading-relaxed">
+                            Escríbeme para cotizar tu sitio web, integración de inteligencia artificial o consulta técnica. ¡Respondo en menos de 24 horas!
+                        </p>
+                    </div>
+
+                    <!-- Direct Contact Details -->
+                    <div class="space-y-4 font-mono text-sm">
+                        <div class="flex items-center gap-3 text-slate-300">
+                            <div class="w-10 h-10 rounded-xl bg-slate-800 flex items-center justify-center text-cyan-400">
+                                <i class="fa-solid fa-envelope"></i>
+                            </div>
+                            <div>
+                                <div class="text-xs text-slate-500">EMAIL</div>
+                                <a href="mailto:trabajoing956@outlook.com" class="hover:text-cyan-400 transition">trabajoing956@outlook.com</a>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center gap-3 text-slate-300">
+                            <div class="w-10 h-10 rounded-xl bg-slate-800 flex items-center justify-center text-emerald-400">
+                                <i class="fa-brands fa-whatsapp text-lg"></i>
+                            </div>
+                            <div>
+                                <div class="text-xs text-slate-500">WHATSAPP DIRECTO</div>
+                                <a href="https://wa.link/mi3co2" target="_blank" class="hover:text-emerald-400 transition">+52 55 6789 6212</a>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center gap-3 text-slate-300">
+                            <div class="w-10 h-10 rounded-xl bg-slate-800 flex items-center justify-center text-purple-400">
+                                <i class="fa-solid fa-location-dot"></i>
+                            </div>
+                            <div>
+                                <div class="text-xs text-slate-500">UBICACIÓN</div>
+                                <span>Estado de México / Nicolás Romero</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Redes Sociales (Social Media Grid) -->
+                    <div>
+                        <div class="text-xs font-mono text-slate-400 uppercase mb-3">CONECTA EN REDES SOCIALES:</div>
+                        <div class="flex flex-wrap gap-3">
+                            <a href="https://github.com/Pablo-ProfeTechMike" target="_blank" onclick="playSound('click')" class="w-11 h-11 rounded-xl bg-slate-900 border border-slate-700/80 flex items-center justify-center text-slate-300 hover:text-cyan-400 hover:border-cyan-500 hover:scale-110 transition shadow" title="GitHub">
+                                <i class="fa-brands fa-github text-xl"></i>
+                            </a>
+                            <a href="https://www.linkedin.com/in/pablo-adri%C3%A1n-herrera-amieva-a86117184/" target="_blank" onclick="playSound('click')" class="w-11 h-11 rounded-xl bg-slate-900 border border-slate-700/80 flex items-center justify-center text-slate-300 hover:text-blue-400 hover:border-blue-500 hover:scale-110 transition shadow" title="LinkedIn">
+                                <i class="fa-brands fa-linkedin-in text-xl"></i>
+                            </a>
+                            <a href="https://www.facebook.com/people/Profetechmike-Bigherreralab/61577086169921/" target="_blank" onclick="playSound('click')" class="w-11 h-11 rounded-xl bg-slate-900 border border-slate-700/80 flex items-center justify-center text-slate-300 hover:text-sky-400 hover:border-sky-500 hover:scale-110 transition shadow" title="Twitter / X">
+                               <i class="fa-brands fa-facebook"></i>
+                            </a>
+                            <a href="https://discord.com/invite/SmzJ5wrYxD" target="_blank" onclick="playSound('click')" class="w-11 h-11 rounded-xl bg-slate-900 border border-slate-700/80 flex items-center justify-center text-slate-300 hover:text-indigo-400 hover:border-indigo-500 hover:scale-110 transition shadow" title="Discord">
+                                <i class="fa-brands fa-discord text-xl"></i>
+                            </a>
+                            <a href="https://www.twitch.tv/profetechmike" target="_blank" onclick="playSound('click')" class="w-11 h-11 rounded-xl bg-slate-900 border border-slate-700/80 flex items-center justify-center text-slate-300 hover:text-indigo-400 hover:border-indigo-500 hover:scale-110 transition shadow" title="Discord">
+                               <i class="fa-brands fa-twitch text-xl"></i>
+
+                            </a>
+                            <a href="https://www.tiktok.com/@profetechmike0" target="_blank" onclick="playSound('click')" class="w-11 h-11 rounded-xl bg-slate-900 border border-slate-700/80 flex items-center justify-center text-slate-300 hover:text-indigo-400 hover:border-indigo-500 hover:scale-110 transition shadow" title="Discord">
+                                <i class="fa-brands fa-tiktok text-xl"></i>
+                            </a>
+                            <a href="https://www.instagram.com/profetechmike" target="_blank" onclick="playSound('click')" class="w-11 h-11 rounded-xl bg-slate-900 border border-slate-700/80 flex items-center justify-center text-slate-300 hover:text-indigo-400 hover:border-indigo-500 hover:scale-110 transition shadow" title="Discord">
+                               <i class="fa-brands fa-instagram text-xl"></i>
+                            </a>
+                             <a href="Cv.html" target="_blank" onclick="playSound('click')" class="w-11 h-11 rounded-xl bg-slate-900 border border-slate-700/80 flex items-center justify-center text-slate-300 hover:text-indigo-400 hover:border-indigo-500 hover:scale-110 transition shadow" title="Discord">
+                               <i class="fa-regular fa-file-lines"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right: Interactive Contact Form -->
+                <div class="lg:col-span-7">
+                   <form action="https://formsubmit.co/trabajoing956@outlook.com" method="POST" class="space-y-4">
+
+                    <!-- Configuración interna de FormSubmit -->
+    <!-- Desactiva la prueba CAPTCHA de FormSubmit para mayor rapidez -->
+    <input type="hidden" name="_captcha" value="false">
+    
+    <!-- Redirección opcional tras enviar el mensaje (puedes mandarlos a tu propio sitio) -->
+    <!-- <input type="hidden" name="_next" value="https://tu-dominio.com/gracias.html"> -->
+    
+    <!-- Asunto personalizado del correo que recibirás -->
+    <input type="hidden" name="_subject" value="🚀 ¡Nuevo mensaje desde tu Portafolio Web!">
+    
+    <!-- Formato de plantilla limpia en el correo -->
+    <input type="hidden" name="_template" value="table">
+                       <!-- Campos de entrada (Atributo 'name' es OBLIGATORIO) -->
+    <div>
+        <label class="block text-xs font-mono text-slate-400 mb-1">Nombre / Identificación</label>
+        <div class="relative">
+            <span class="absolute inset-y-0 left-0 flex items-center pl-3 text-slate-500">
+                <i class="fa-solid fa-user text-sm"></i>
+            </span>
+            <input type="text" name="nombre" required placeholder="Tu nombre" 
+                   class="w-full bg-slate-900/80 border border-slate-700/60 rounded-xl py-2.5 pl-10 pr-4 text-slate-200 text-sm focus:outline-none focus:border-cyan-500 focus:ring-1 focus:ring-cyan-500 transition">
+        </div>
+    </div>
+
+    <div>
+        <label class="block text-xs font-mono text-slate-400 mb-1">Correo Electrónico</label>
+        <div class="relative">
+            <span class="absolute inset-y-0 left-0 flex items-center pl-3 text-slate-500">
+                <i class="fa-solid fa-envelope text-sm"></i>
+            </span>
+            <input type="email" name="email" required placeholder="tu@correo.com" 
+                   class="w-full bg-slate-900/80 border border-slate-700/60 rounded-xl py-2.5 pl-10 pr-4 text-slate-200 text-sm focus:outline-none focus:border-cyan-500 focus:ring-1 focus:ring-cyan-500 transition">
+        </div>
+    </div>
+
+    <div>
+        <label class="block text-xs font-mono text-slate-400 mb-1">Asunto / Servicio</label>
+        <div class="relative">
+            <span class="absolute inset-y-0 left-0 flex items-center pl-3 text-slate-500">
+                <i class="fa-solid fa-terminal text-sm"></i>
+            </span>
+            <input type="text" name="asunto" placeholder="Ej: Desarrollo Web / Soporte Técnico" 
+                   class="w-full bg-slate-900/80 border border-slate-700/60 rounded-xl py-2.5 pl-10 pr-4 text-slate-200 text-sm focus:outline-none focus:border-cyan-500 focus:ring-1 focus:ring-cyan-500 transition">
+        </div>
+    </div>
+
+    <div>
+        <label class="block text-xs font-mono text-slate-400 mb-1">Mensaje Prompt</label>
+        <textarea name="mensaje" rows="4" required placeholder="Escribe los detalles de tu consulta..." 
+                  class="w-full bg-slate-900/80 border border-slate-700/60 rounded-xl py-2.5 px-4 text-slate-200 text-sm focus:outline-none focus:border-cyan-500 focus:ring-1 focus:ring-cyan-500 transition resize-none"></textarea>
+    </div>
+
+                        <button type="submit" 
+            class="w-full py-3 px-6 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 text-white font-mono text-sm font-semibold flex items-center justify-center gap-2 hover:opacity-90 transition shadow-lg shadow-cyan-500/20 active:scale-95">
+        <i class="fa-solid fa-paper-plane"></i>
+        <span>Enviar Prompt de Contacto</span>
+    </button>
+                    </form>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Floating WhatsApp Button -->
+    <a href="https://wa.link/mi3co2" target="_blank" onclick="playSound('powerup')" class="fixed bottom-6 right-6 z-50 p-4 rounded-full bg-emerald-500 text-white shadow-2xl hover:bg-emerald-400 hover:scale-110 transition-all duration-300 flex items-center justify-center group" title="Contactar por WhatsApp">
+        <i class="fa-brands fa-whatsapp text-3xl"></i>
+        <span class="max-w-0 overflow-hidden whitespace-nowrap group-hover:max-w-xs transition-all duration-300 font-mono text-xs font-bold pl-0 group-hover:pl-2">
+            Chat WhatsApp
+        </span>
+    </a>
+
+    <!-- Footer -->
+    <footer class="border-t border-slate-800/80 bg-slate-950/90 py-8 text-center font-mono text-xs text-slate-500 relative z-10">
+        <div class="max-w-7xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div>
+                © 2024 <span class="text-cyan-400">Pablo Dev</span>. Todos los derechos reservados.
+            </div>
+            <div class="flex items-center gap-4">
+                <span class="flex items-center gap-1.5"><i class="fa-solid fa-bolt text-yellow-400"></i> Powered by Tone.js & Gemini AI</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Project Details Modal -->
+    <div id="projectModal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+        <div class="glass-panel max-w-xl w-full p-6 rounded-2xl border border-slate-700 space-y-4 relative">
+            <button onclick="closeModal()" class="absolute top-4 right-4 text-slate-400 hover:text-white p-2">
+                <i class="fa-solid fa-xmark text-xl"></i>
+            </button>
+            <img id="modalImg" src="" alt="Project Preview" class="w-full h-48 object-cover rounded-xl border border-slate-800">
+            <h3 id="modalTitle" class="text-2xl font-bold font-mono text-white"></h3>
+            <p id="modalDesc" class="text-slate-300 text-sm leading-relaxed"></p>
+            <div class="pt-4 border-t border-slate-800 flex justify-end">
+                <button onclick="closeModal(); playSound('click');" class="px-5 py-2 rounded-xl bg-slate-800 text-white font-mono text-xs hover:bg-slate-700">
+                    Cerrar
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript Logic & Sound FX Engine -->
+    <script>
+        // Audio Toggle State
+        let soundEnabled = true;
+
+        // Custom Tone.js Audio Synth Engine for Game SFX
+        function playSound(type) {
+            if (!soundEnabled) return;
+            
+            try {
+                // Ensure Tone AudioContext is active
+                if (Tone.context.state !== 'running') {
+                    Tone.start();
+                }
+
+                if (type === 'click') {
+                    const synth = new Tone.MembraneSynth().toDestination();
+                    synth.volume.value = -12;
+                    synth.triggerAttackRelease("C3", "16n");
+                } else if (type === 'hover') {
+                    const synth = new Tone.Synth({
+                        oscillator: { type: 'sine' },
+                        envelope: { attack: 0.005, decay: 0.05, sustain: 0, release: 0.05 }
+                    }).toDestination();
+                    synth.volume.value = -24;
+                    synth.triggerAttackRelease("E5", "32n");
+                } else if (type === 'powerup') {
+                    const synth = new Tone.Synth({
+                        oscillator: { type: 'triangle' },
+                        envelope: { attack: 0.01, decay: 0.1, sustain: 0.2, release: 0.2 }
+                    }).toDestination();
+                    synth.volume.value = -10;
+                    const now = Tone.now();
+                    synth.triggerAttackRelease("C4", "16n", now);
+                    synth.triggerAttackRelease("E4", "16n", now + 0.08);
+                    synth.triggerAttackRelease("G4", "16n", now + 0.16);
+                    synth.triggerAttackRelease("C5", "8n", now + 0.24);
+                } else if (type === 'coin') {
+                    const synth = new Tone.Synth({
+                        oscillator: { type: 'square' },
+                        envelope: { attack: 0.01, decay: 0.1, sustain: 0, release: 0.1 }
+                    }).toDestination();
+                    synth.volume.value = -14;
+                    const now = Tone.now();
+                    synth.triggerAttackRelease("B5", "16n", now);
+                    synth.triggerAttackRelease("E6", "8n", now + 0.08);
+                } else if (type === 'ai_msg') {
+                    const synth = new Tone.MetalSynth({
+                        harmonicity: 12,
+                        resonance: 800,
+                        modulationIndex: 20,
+                        envelope: { decay: 0.1 }
+                    }).toDestination();
+                    synth.volume.value = -28;
+                    synth.triggerAttackRelease("C6", "32n");
+                }
+            } catch (e) {
+                console.log("Audio trigger error:", e);
+            }
+        }
+
+        function toggleAudio() {
+            soundEnabled = !soundEnabled;
+            const btnText = document.getElementById('soundText');
+            const btnIcon = document.getElementById('soundIcon');
+            
+            if (soundEnabled) {
+                btnText.textContent = 'SFX ON';
+                btnIcon.className = 'fa-solid fa-volume-high text-cyan-400';
+                playSound('powerup');
+            } else {
+                btnText.textContent = 'SFX OFF';
+                btnIcon.className = 'fa-solid fa-volume-xmark text-slate-500';
+            }
+        }
+
+        // Mobile Menu Toggle
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobileMenu');
+            menu.classList.toggle('hidden');
+        }
+
+        // Animated Typing Effect for Hero Title
+        const roles = [
+            "Ingenieria de Software",
+            "Inteligecia Artificial",
+            "Técnico",
+            "Docente"
+        ];
+        let roleIndex = 0;
+        let charIndex = 0;
+        let isDeleting = false;
+        const typingSpeed = 100;
+        const deletingSpeed = 50;
+        const delayBetweenRoles = 2000;
+
+        function typeEffect() {
+            const currentRole = roles[roleIndex];
+            const target = document.getElementById("typing-effect");
+
+            if (!target) return;
+
+            if (isDeleting) {
+                target.textContent = currentRole.substring(0, charIndex - 1);
+                charIndex--;
+            } else {
+                target.textContent = currentRole.substring(0, charIndex + 1);
+                charIndex++;
+            }
+
+            if (!isDeleting && charIndex === currentRole.length) {
+                setTimeout(() => { isDeleting = true; typeEffect(); }, delayBetweenRoles);
+            } else if (isDeleting && charIndex === 0) {
+                isDeleting = false;
+                roleIndex = (roleIndex + 1) % roles.length;
+                setTimeout(typeEffect, 300);
+            } else {
+                setTimeout(typeEffect, isDeleting ? deletingSpeed : typingSpeed);
+            }
+        }
+
+        // Interactive AI Terminal Prompt Logic
+        const promptKnowledgeBase = {
+            "habilidades": "Pablo domina HTML5, Tailwind CSS, JavaScript ES6+, React, Node.js, Python, Java, Soporte Técnico y la integración de APIs avanzadas de Inteligencia Artificial como Gemini 3 e inferencia de LLMs.",
+            "disponibilidad": "¡Sí! Actualmente Pablo está disponible para contratos freelance, desarrollo a la medida de sitios web y proyectos full-stack.",
+            "integracion": "Integra IA mediante endpoints REST/JSON utilizando Gemini API para análisis de datos, chatbots contextuales, síntesis de texto a voz (TTS) y procesamiento multimodal.",
+            "default": "Soy una demo del asistente del portafolio. Alex puede construir este mismo tipo de agente inteligente integrado directamente en tu negocio."
+        };
+
+        function submitPrompt() {
+            const input = document.getElementById('aiInputPrompt');
+            const query = input.value.trim();
+            if (!query) return;
+
+            addMessageToChat('user', query);
+            input.value = '';
+            playSound('click');
+
+            // Simulate AI Streaming Response
+            setTimeout(() => {
+                let response = promptKnowledgeBase["default"];
+                const lower = query.toLowerCase();
+
+                if (lower.includes('habilidad') || lower.includes('tecnolog') || lower.includes('stack')) {
+                    response = promptKnowledgeBase["habilidades"];
+                } else if (lower.includes('disponib') || lower.includes('trabaj') || lower.includes('freelance')) {
+                    response = promptKnowledgeBase["disponibilidad"];
+                } else if (lower.includes('ia') || lower.includes('gemini') || lower.includes('inteligencia')) {
+                    response = promptKnowledgeBase["integracion"];
+                }
+
+                addMessageToChat('bot', response);
+                playSound('ai_msg');
+            }, 600);
+        }
+
+        function sendQuickPrompt(text) {
+            document.getElementById('aiInputPrompt').value = text;
+            submitPrompt();
+        }
+
+        function handlePromptKey(e) {
+            if (e.key === 'Enter') {
+                submitPrompt();
+            }
+        }
+
+        function addMessageToChat(sender, text) {
+            const chatBox = document.getElementById('aiChatBox');
+            const div = document.createElement('div');
+            div.className = 'flex items-start gap-3 animate-fade-in';
+
+            if (sender === 'user') {
+                div.innerHTML = `
+                    <div class="w-8 h-8 rounded-lg bg-cyan-600/30 border border-cyan-500/50 flex items-center justify-center shrink-0 text-cyan-400">
+                        <i class="fa-solid fa-user"></i>
+                    </div>
+                    <div class="glass-panel p-3.5 rounded-2xl rounded-tl-none border-slate-800 text-slate-200">
+                        ${escapeHtml(text)}
+                    </div>
+                `;
+            } else {
+                div.innerHTML = `
+                    <div class="w-8 h-8 rounded-lg bg-indigo-600/30 border border-indigo-500/50 flex items-center justify-center shrink-0 text-indigo-400">
+                        <i class="fa-solid fa-robot"></i>
+                    </div>
+                    <div class="glass-panel p-3.5 rounded-2xl rounded-tl-none border-slate-800 text-slate-300">
+                        ${escapeHtml(text)}
+                    </div>
+                `;
+            }
+
+            chatBox.appendChild(div);
+            chatBox.scrollTop = chatBox.scrollHeight;
+        }
+
+        function escapeHtml(text) {
+            return text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+        }
+
+        // Project Filter Logic
+        function filterProjects(category) {
+            playSound('click');
+            const cards = document.querySelectorAll('.project-card');
+            const btns = document.querySelectorAll('.project-filter-btn');
+
+            btns.forEach(btn => {
+                btn.classList.remove('bg-blue-600', 'text-white');
+                btn.classList.add('glass-panel', 'text-slate-300');
+            });
+
+            event.target.classList.remove('glass-panel', 'text-slate-300');
+            event.target.classList.add('bg-blue-600', 'text-white');
+
+            cards.forEach(card => {
+                if (category === 'all' || card.getAttribute('data-category') === category) {
+                    card.style.display = 'flex';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+
+        // Project Modal logic
+        function openModal(title, desc, img) {
+            playSound('powerup');
+            document.getElementById('modalTitle').textContent = title;
+            document.getElementById('modalDesc').textContent = desc;
+            document.getElementById('modalImg').src = img;
+            document.getElementById('projectModal').classList.remove('hidden');
+        }
+
+        function closeModal() {
+            document.getElementById('projectModal').classList.add('hidden');
+        }
+
+       // Contact Form Handle
+        function handleFormSubmit(e) {
+            e.preventDefault();
+            playSound('powerup');
+            
+            const form = document.getElementById('contactForm');
+            form.innerHTML = `
+                <div class="p-8 text-center space-y-4 glass-panel rounded-2xl border border-emerald-500/50">
+                    <div class="w-16 h-16 bg-emerald-500/20 text-emerald-400 rounded-full flex items-center justify-center mx-auto text-3xl animate-bounce">
+                        <i class="fa-solid fa-check"></i>
+                    </div>
+                    <h4 class="text-2xl font-bold font-mono text-white">¡Mensaje Enviado con Éxito!</h4>
+                    <p class="text-slate-300 text-sm">
+                        Gracias por ponerte en contacto. Pablo te responderá a la brevedad.
+                    </p>
+                </div>
+            `;
+        }
+
+        // Initialize Typing Effect on Page Load
+        window.onload = function() {
+            typeEffect();
+        };
+    </script>
+</body>
+</html>
